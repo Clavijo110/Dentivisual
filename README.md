@@ -28,11 +28,19 @@ El modo `e2e` (`vite build --mode e2e`) activa `window.__dentivisual` y un botó
 
 ## Despliegue
 
-**En producción (Vercel): https://dentivisual-orpin.vercel.app** — HTTPS, instalable como PWA. Proyecto `dentivisual` del equipo `alejitoclavijoarce-8797`.
+**En producción (Vercel): https://dentivisual-rosy.vercel.app** — HTTPS, instalable como PWA. Proyecto `dentivisual` del equipo `alejandroclavijo-a-uaoeducos-projects` (cuenta UAO).
 
-El proyecto de Vercel **no está enlazado a GitHub** (la cuenta de Vercel no tiene la «Login Connection» con GitHub), así que un `git push` no despliega solo. Cada despliegue es un deployment sin repositorio cuyo comando de compilación clona este repositorio público en un commit fijado, ejecuta `npm install && npm run build` y publica `app/dist`, con el `vercel.json` incluido en el propio deployment. Para actualizar: volver a crear el deployment apuntando al nuevo commit, o conectar GitHub en https://vercel.com/account/login-connections y enlazar el repositorio para tener despliegue automático.
+El proyecto **no está enlazado a GitHub** (falta la «Login Connection» de GitHub en esa cuenta de Vercel), así que un `git push` no despliega solo. Se despliega con la CLI desde un clon del repositorio:
 
-Comprobado en producción (2026-12-16, commit `b7b7c06`): cabeceras de seguridad y CSP, manifiesto, service worker, instalabilidad (Chrome), uso sin conexión con importación de un modelo sintético y ausencia de los hooks de desarrollo.
+```powershell
+npx vercel login
+npx vercel link --yes --project dentivisual --scope alejandroclavijo-a-uaoeducos-projects
+npx vercel deploy --prod --yes --scope alejandroclavijo-a-uaoeducos-projects
+```
+
+Vercel compila en la nube con el `vercel.json` del repositorio (`npm run build`, CSP y cabeceras de seguridad). Para despliegue automático por push: conectar GitHub en https://vercel.com/account/login-connections y ejecutar `npx vercel git connect`.
+
+Comprobado en producción (2026-12-16, commit `796b893`): cabeceras de seguridad y CSP, manifiesto, service worker (25 archivos precacheados), instalabilidad (Chrome), uso sin conexión con importación de un modelo sintético en emulación móvil y ausencia de los hooks de desarrollo. Pendiente: instalación en un teléfono real.
 
 `dist/` es estático: puede servirse desde cualquier hosting de archivos (Nginx, S3 + CDN, Netlify, etc.). Recomendaciones:
 
