@@ -28,6 +28,12 @@ El modo `e2e` (`vite build --mode e2e`) activa `window.__dentivisual` y un botó
 
 ## Despliegue
 
+**En producción (Vercel): https://dentivisual-orpin.vercel.app** — HTTPS, instalable como PWA. Proyecto `dentivisual` del equipo `alejitoclavijoarce-8797`.
+
+El proyecto de Vercel **no está enlazado a GitHub** (la cuenta de Vercel no tiene la «Login Connection» con GitHub), así que un `git push` no despliega solo. Cada despliegue es un deployment sin repositorio cuyo comando de compilación clona este repositorio público en un commit fijado, ejecuta `npm install && npm run build` y publica `app/dist`, con el `vercel.json` incluido en el propio deployment. Para actualizar: volver a crear el deployment apuntando al nuevo commit, o conectar GitHub en https://vercel.com/account/login-connections y enlazar el repositorio para tener despliegue automático.
+
+Comprobado en producción (2026-12-16, commit `b7b7c06`): cabeceras de seguridad y CSP, manifiesto, service worker, instalabilidad (Chrome), uso sin conexión con importación de un modelo sintético y ausencia de los hooks de desarrollo.
+
 `dist/` es estático: puede servirse desde cualquier hosting de archivos (Nginx, S3 + CDN, Netlify, etc.). Recomendaciones:
 
 - **Vercel**: el repositorio incluye `vercel.json` (CSP y cabeceras de seguridad, caché inmutable para `assets/`, `sw.js` sin caché). Despliegue: `npx vercel deploy --prod` desde esta carpeta (compila en la nube con `npm run build`).
