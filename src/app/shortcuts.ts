@@ -56,7 +56,14 @@ export function useShortcuts() {
           if (ui.immersive) exitImmersive();
           else if (ready) ui.set({ immersive: true });
           return;
+        case ',': if (s.state.stageCount) s.stepStage(-1); return;
+        case '.': if (s.state.stageCount) s.stepStage(1); return;
         case ' ':
+          if (!ui.presentation && s.state.stageCount) {
+            e.preventDefault();
+            s.togglePlay();
+            return;
+          }
           if (ui.presentation) {
             e.preventDefault();
             spin.on = !spin.on;

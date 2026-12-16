@@ -16,7 +16,9 @@ import {
 } from 'three';
 import type { ComponentNode, ComponentState, DisplayMode, ModelInfo, ShadingMode } from '../core/types';
 import { orientationMatrix } from '../core/orientation';
-import { Matrix4 } from 'three';
+import { Matrix4, Quaternion } from 'three';
+import { poseAt, type TreatmentPlan } from '../core/plan';
+import type { ToothId } from '../core/teeth';
 import { disposeMaterial, disposeObject } from './dispose';
 
 interface MeshRecord {
@@ -30,6 +32,13 @@ interface MeshRecord {
 }
 
 const FOCUS_DIM = 0.1;
+const _vt = new Vector3();
+const _vc = new Vector3();
+const _q = new Quaternion();
+const _mR = new Matrix4();
+const _mA = new Matrix4();
+const _mB = new Matrix4();
+const _mP = new Matrix4();
 
 function makeSharedMaterial(mode: DisplayMode): Material | null {
   switch (mode) {
@@ -73,6 +82,13 @@ export class SceneModel {
   private selectedId: string | null = null;
   private focusOn = false;
   private disposed = false;
+  // Plan de tratamiento: transformaciones por diente (no se toca la geometría, solo la matriz del nodo).
+  private teethNodes = new Map<ToothId, { id: string; obj: Object3D; m0: Matrix4; c: Vector3 }>();
+  private plan: TreatmentPlan | null = null;
+  private stage = 0;
+  private ghost: Group | null = null;
+  private ghostOn = false;
+  private ghostMat: MeshBasicMaterial | null = null;
 
   constructor(root: Object3D, info: ModelInfo) {
     this.info = info;
@@ -224,6 +240,126 @@ export class SceneModel {
       this.setVisible(cid, true);
     }
     this.refreshAll();
+  }
+
+  // ───────────── dientes y plan de tratamiento ─────────────
+
+  /** Asigna números FDI a componentes (componentId → diente) y recalcula el centro de cada uno. */
+  setTeeth(map: Record<string, ToothId>) {
+    this.resetPlanTransforms();
+    this.teethNodes.clear();
+    this.group.updateMatrixWorld(true);
+    for (const [cid, tooth] of Object.entries(map)) {
+      const obj = this.nodes.get(cid);
+      if (!obj) continue;
+      const box = new Box3().setFromObject(obj);
+      if (box.isEmpty()) continue;
+      const c = box.getCenter(new Vector3());
+      obj.parent?.worldToLocal(c);
+      this.teethNodes.set(tooth, { id: cid, obj, m0: obj.matrix.clone(), c });
+    }
+    if (this.plan) {
+      this.applyStage();
+      this.rebuildGhost();
+    }
+  }
+
+  setPlan(plan: TreatmentPlan | null) {
+    this.resetPlanTransforms();
+    this.plan = plan;
+    this.stage = 0;
+    this.rebuildGhost();
+  }
+
+  get planStageCount(): number {
+    return this.plan?.stages.length ?? 0;
+  }
+
+  get stageValue(): number {
+    return this.stage;
+  }
+
+  /** Dientes del plan que tienen componente asignado. */
+  planTeeth(): ToothId[] {
+    return this.plan ? Object.keys(this.plan.poses).filter((t) => this.teethNodes.has(t)) : [];
+  }
+
+  setStage(s: number) {
+    if (!this.plan) return;
+    const last = this.plan.stages.length - 1;
+    this.stage = Math.min(Math.max(s, 0), last);
+    this.applyStage();
+  }
+
+  private applyStage() {
+    if (!this.plan) return;
+    for (const [tooth, n] of this.teethNodes) {
+      const poses = this.plan.poses[tooth];
+      if (!poses) continue;
+      const p = poseAt(poses, this.stage);
+      _vt.set(p.t[0], p.t[1], p.t[2]).add(n.c);
+      _mA.makeTranslation(_vt.x, _vt.y, _vt.z);
+      _q.set(p.q[0], p.q[1], p.q[2], p.q[3]);
+      _mR.makeRotationFromQuaternion(_q);
+      _vc.copy(n.c).negate();
+      _mB.makeTranslation(_vc.x, _vc.y, _vc.z);
+      _mP.multiplyMatrices(_mA, _mR).multiply(_mB);
+      n.obj.matrixAutoUpdate = false;
+      n.obj.matrix.multiplyMatrices(_mP, n.m0);
+      n.obj.matrixWorldNeedsUpdate = true;
+    }
+    this.group.updateMatrixWorld(true);
+  }
+
+  private resetPlanTransforms() {
+    for (const n of this.teethNodes.values()) {
+      n.obj.matrixAutoUpdate = true;
+      n.obj.matrix.copy(n.m0);
+      n.obj.matrixWorldNeedsUpdate = true;
+    }
+    this.group.updateMatrixWorld(true);
+  }
+
+  /** Silueta translúcida de la posición inicial (comparte la geometría; no la duplica). */
+  setGhost(on: boolean) {
+    this.ghostOn = on;
+    this.rebuildGhost();
+  }
+
+  private rebuildGhost() {
+    if (this.ghost) {
+      this.ghost.removeFromParent();
+      this.ghost = null;
+    }
+    if (!this.ghostOn || !this.plan || !this.teethNodes.size) return;
+    this.ghostMat ??= new MeshBasicMaterial({ color: '#6ea0ff', transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false });
+    const ghost = new Group();
+    ghost.name = 'ghost-initial';
+    this.group.updateMatrixWorld(true);
+    const inv = new Matrix4().copy(this.group.matrixWorld).invert();
+    for (const [tooth, n] of this.teethNodes) {
+      if (!this.plan.poses[tooth]) continue;
+      const saved = n.obj.matrix.clone();
+      const savedAuto = n.obj.matrixAutoUpdate;
+      n.obj.matrix.copy(n.m0);
+      n.obj.updateMatrixWorld(true);
+      n.obj.traverse((o) => {
+        const m = o as Mesh;
+        if (!m.isMesh) return;
+        const g = new Mesh(m.geometry, this.ghostMat!);
+        g.matrixAutoUpdate = false;
+        g.matrix.multiplyMatrices(inv, m.matrixWorld);
+        g.raycast = () => undefined; // no participa en la selección
+        g.renderOrder = 2;
+        ghost.add(g);
+      });
+      n.obj.matrix.copy(saved);
+      n.obj.matrixAutoUpdate = savedAuto;
+      n.obj.matrixWorldNeedsUpdate = true;
+    }
+    this.group.updateMatrixWorld(true);
+    this.group.add(ghost);
+    this.ghost = ghost;
   }
 
   // ───────────── modos de visualización ─────────────
@@ -389,6 +525,9 @@ export class SceneModel {
       }
       rec.work.clear();
     }
+    this.ghost?.removeFromParent();
+    this.ghostMat?.dispose();
+    this.resetPlanTransforms();
     for (const m of this.shared.values()) disposeMaterial(m, false);
     this.shared.clear();
     disposeObject(this.fileRoot);

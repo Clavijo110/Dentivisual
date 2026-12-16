@@ -63,6 +63,9 @@ Piezas: `public/manifest.webmanifest`, iconos en `public/icons/` (regenerables c
 
 ## Uso rápido
 
+La barra superior tiene **Quitar modelo** (✕ junto al nombre). Al recargar la página el modelo, la vista y los ajustes se recuperan automáticamente (copia local en este navegador; se desactiva en Modelo → Almacenamiento).
+
+
 Abrir (`O`) o arrastrar un archivo GLB, GLTF, STL, OBJ o PLY. Atajos: `F` encuadrar, `R` restablecer, `1`–`0` perspectivas, `P` ortográfica, `M` medir, `N` marcador, `X` sección, `Z` modo inmersivo, `?` ayuda.
 
 ## Documentación

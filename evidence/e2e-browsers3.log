@@ -1,0 +1,83 @@
+
+Running 57 tests using 1 worker
+
+  ok  1 [edge] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga (33.9s)
+  ok  2 [edge] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (5.4s)
+  ok  3 [edge] › tests\e2e\teeth.spec.ts:15:3 › selección por diente › @smoke los nombres FDI se sugieren y solo se aplican al confirmar (23.0s)
+  ok  4 [edge] › tests\e2e\teeth.spec.ts:103:3 › seguimiento por etapas › @smoke los metadatos declaran dientes y etapas: línea de tiempo disponible (19.2s)
+  ok  5 [edge] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (13.3s)
+  ok  6 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (12.2s)
+  ok  7 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (11.5s)
+  ok  8 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (10.5s)
+  ok  9 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (12.7s)
+  ok 10 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (12.0s)
+  ok 11 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (14.8s)
+  ok 12 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (6.3s)
+  ok 13 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (10.8s)
+  ok 14 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (9.6s)
+  ok 15 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (15.0s)
+  ok 16 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (6.8s)
+  ok 17 [edge] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (27.0s)
+  ok 18 [edge] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (39.7s)
+  ok 19 [edge] › tests\e2e\viewer.spec.ts:483:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (11.9s)
+  ok 20 [firefox] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga (33.1s)
+  ok 21 [firefox] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (9.6s)
+  ok 22 [firefox] › tests\e2e\teeth.spec.ts:15:3 › selección por diente › @smoke los nombres FDI se sugieren y solo se aplican al confirmar (8.5s)
+  ok 23 [firefox] › tests\e2e\teeth.spec.ts:103:3 › seguimiento por etapas › @smoke los metadatos declaran dientes y etapas: línea de tiempo disponible (6.7s)
+  ok 24 [firefox] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (5.5s)
+  ok 25 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (5.3s)
+  ok 26 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (5.7s)
+  ok 27 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (6.0s)
+  ok 28 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (5.6s)
+  ok 29 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (12.7s)
+  ok 30 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (15.3s)
+  ok 31 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (28.6s)
+  ok 32 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (40.5s)
+  ok 33 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (17.2s)
+  ok 34 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (11.8s)
+  ok 35 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (5.9s)
+  ok 36 [firefox] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (11.6s)
+  x  37 [firefox] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (45.3s)
+  ok 38 [firefox] › tests\e2e\viewer.spec.ts:483:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (11.0s)
+  ok 39 [webkit] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga (6.9s)
+  ok 40 [webkit] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (809ms)
+  ok 41 [webkit] › tests\e2e\teeth.spec.ts:15:3 › selección por diente › @smoke los nombres FDI se sugieren y solo se aplican al confirmar (3.8s)
+  ok 42 [webkit] › tests\e2e\teeth.spec.ts:103:3 › seguimiento por etapas › @smoke los metadatos declaran dientes y etapas: línea de tiempo disponible (5.5s)
+  ok 43 [webkit] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (4.8s)
+  ok 44 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (3.4s)
+  ok 45 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (4.3s)
+  ok 46 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (7.4s)
+  ok 47 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (10.4s)
+  ok 48 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (16.4s)
+  ok 49 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (14.6s)
+  ok 50 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (3.8s)
+  ok 51 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (10.8s)
+  ok 52 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (13.4s)
+  ok 53 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (12.6s)
+  ok 54 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (8.5s)
+  ok 55 [webkit] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (8.3s)
+  ok 56 [webkit] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (7.9s)
+  ok 57 [webkit] › tests\e2e\viewer.spec.ts:483:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (3.0s)
+
+
+  1) [firefox] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos 
+
+    TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.
+
+       at helpers.ts:27
+
+      25 |
+      26 | export async function waitReady(page: Page, slot: Slot = 'A') {
+    > 27 |   await page.waitForFunction((s) => (window as any).__dentivisual.sessions[s].state.status === 'ready', slot, { timeout: 30_000 });
+         |              ^
+      28 | }
+      29 |
+      30 | export async function waitPicking(page: Page, slot: Slot = 'A') {
+        at waitReady (C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\helpers.ts:27:14)
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\viewer.spec.ts:401:11
+
+    Error Context: test-results\viewer-gráficos-y-rendimie-0988c-ambian-resolución-y-efectos-firefox\error-context.md
+
+  1 failed
+    [firefox] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos 
+  56 passed (13.7m)

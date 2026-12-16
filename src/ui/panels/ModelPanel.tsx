@@ -2,6 +2,7 @@ import { TriangleAlert } from 'lucide-react';
 import { useSessionObj, useSessionState } from '../../app/useSession';
 import { AXES } from '../../core/orientation';
 import type { Axis, LengthUnit } from '../../core/types';
+import { usePrefs } from '../../state/prefs';
 import { Button, Section, Switch, fmtBytes, fmtInt } from '../controls';
 
 const AXIS_LABEL: Record<Axis, string> = { '+X': '+X', '-X': '−X', '+Y': '+Y', '-Y': '−Y', '+Z': '+Z', '-Z': '−Z' };
@@ -11,6 +12,7 @@ export function ModelPanel() {
   const info = useSessionState((s) => s.info);
   const ori = useSessionState((s) => s.orientation);
   const units = useSessionState((s) => s.units);
+  const remember = usePrefs((p) => p.rememberModel);
   if (!info || !ori || !units) return <p className="panel-empty">Abre un modelo para ver su información.</p>;
   const st = info.stats;
   const dims = st.size.map((v) => (v >= 100 ? v.toFixed(1) : v.toFixed(2)));
@@ -90,8 +92,18 @@ export function ModelPanel() {
         </Section>
       )}
 
+      <Section title="Almacenamiento">
+        <Switch
+          label="Recordar el modelo al recargar"
+          hint="Se guarda solo en este navegador y dispositivo; no se envía a ningún servidor"
+          checked={remember}
+          onChange={(v) => usePrefs.getState().set({ rememberModel: v })}
+          testId="remember-model"
+        />
+        <p className="panel-note">Si el modelo contiene datos de un paciente, quítalo al terminar: «Quitar modelo» lo borra también de este dispositivo.</p>
+      </Section>
       <div className="panel-tools">
-        <Button small variant="danger" onClick={() => session.clearModel()} testId="close-model">Cerrar modelo</Button>
+        <Button small variant="danger" onClick={() => session.clearModel()} testId="close-model">Quitar modelo</Button>
       </div>
     </div>
   );

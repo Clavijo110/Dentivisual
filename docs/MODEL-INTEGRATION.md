@@ -37,6 +37,37 @@ El visor no asume orientación, escala ni unidades. Para que las vistas anatómi
 
 Sin metadatos, orientación y unidades quedan como «sin verificar»: las vistas anatómicas se marcan con «≈» y las distancias se expresan en «u» (unidades del archivo).
 
+## Dientes y seguimiento por etapas (opcional)
+
+El visor **no segmenta** ni adivina qué parte de una malla es un diente: respeta los componentes que entrega el archivo. Para elegir «cada diente» y ver el tratamiento por etapas, el proveedor debe entregar **un componente (nodo/malla/grupo) por diente** y declarar su numeración FDI/ISO 3950 y, si hay plan, el movimiento por etapa.
+
+Se añade al mismo bloque `dentivisual` (en `extras` del GLB, o en `NOMBRE.dentivisual.json` junto al modelo):
+
+```json
+{
+  "schema": "dentivisual/1",
+  "orientation": { "up": "+Y", "front": "+Z" },
+  "units": "mm",
+  "teeth": { "NombreDelNodo": "11", "OtroNodo": "21" },
+  "stages": [{ "label": "Inicial" }, { "label": "Etapa 1" }, { "label": "Final" }],
+  "movements": {
+    "11": [
+      { "t": [0, 0, 0], "q": [0, 0, 0, 1] },
+      { "t": [0.3, 0, -0.1], "q": [0, 0.05, 0, 0.9987] },
+      { "t": [0.9, 0, -0.5], "q": [0, 0.12, 0, 0.9928] }
+    ]
+  }
+}
+```
+
+- `teeth`: número FDI (`11`–`48`, temporales `51`–`85`) por nombre de nodo. Un número solo puede estar en un componente.
+- `stages`: al menos 2 (máx. 200). La etapa 0 es la posición original.
+- `movements[FDI]`: una pose por etapa (misma longitud que `stages`), **relativa a la posición de la etapa 0**: `x' = R·(x − c) + c + t`, con `q` = cuaternión `[x,y,z,w]` de `R`, `t` en unidades del archivo y `c` el centro de la caja delimitadora del diente en la etapa 0, en el marco del archivo. Un diente sin entrada no se mueve.
+- Sin `teeth`, si los nombres son números FDI («11», «Tooth_21», «UR1»…) y hay al menos 4, el visor **sugiere** la numeración y espera la confirmación del usuario; nunca la aplica en silencio. Los demás formatos (Universal, Palmer) deben declararse en `teeth`.
+- Un modelo por etapa (p. ej. un STL por etapa y arcada) **no está soportado todavía**: requiere conocer la estructura real de los archivos del proveedor. Ver `docs/LIMITATIONS.md`.
+
+Con plan, el visor ofrece línea de tiempo (reproducir, pausar, arrastrar), tabla de movimiento por diente (desplazamiento, giro y avance) y la silueta translúcida de la posición inicial. Son **datos geométricos del proveedor**: no calculan ni validan resultados clínicos.
+
 ## Primera carga con un modelo real (lista de comprobación)
 
 1. Abrir el modelo y revisar el panel **Modelo → Avisos**.
@@ -48,7 +79,7 @@ Sin metadatos, orientación y unidades quedan como «sin verificar»: las vistas
 
 ## Privacidad
 
-Los archivos se leen y procesan en el navegador. No se suben a ningún servidor ni se registra telemetría. Las preferencias guardadas (`localStorage`) no incluyen nombres de archivo. No uses datos de pacientes reales en entornos de prueba compartidos sin base legal y acuerdos adecuados.
+Los archivos se leen y procesan en el navegador. Para que el modelo siga ahí tras recargar, **se guarda una copia en el almacenamiento del navegador (IndexedDB) de este dispositivo**; «Quitar modelo» (barra superior) y el interruptor «Recordar el modelo al recargar» (panel Modelo) la borran. No se suben a ningún servidor ni se registra telemetría. Las preferencias guardadas (`localStorage`) no incluyen nombres de archivo. No uses datos de pacientes reales en entornos de prueba compartidos sin base legal y acuerdos adecuados.
 
 ## Cuando los modelos vengan de un servidor
 

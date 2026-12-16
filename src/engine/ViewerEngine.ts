@@ -35,6 +35,8 @@ import type {
 } from '../core/types';
 import type { ViewPreset } from '../core/views';
 import { INITIAL_VIEW } from '../core/views';
+import type { TreatmentPlan } from '../core/plan';
+import type { ToothId } from '../core/teeth';
 import { CameraRig, FOV_DEG, type RigSettings } from './CameraRig';
 import { LightRig } from './lighting';
 import { Overlay } from './overlay';
@@ -91,6 +93,8 @@ export interface EngineEvents extends Record<string, unknown> {
   contextRestored: void;
   modelChanged: void;
   bvh: { ready: boolean };
+  /** Etapa actual del plan (emitido a ≤ 12 Hz durante la reproducción). */
+  stage: { stage: number; playing: boolean };
 }
 
 export interface PickResult {
@@ -469,11 +473,12 @@ export class ViewerEngine {
     const continuous = gap < 100;
     this.lastTick = now;
     if (this.presentationSpin && !this.reducedMotion) this.rig.rotateBy(dt * 0.35, 0);
+    const playing = this.advancePlan(dt, now);
     this.rig.update(dt);
     this.render();
     this.frames++;
 
-    const animating = this.rig.isAnimating || this.presentationSpin;
+    const animating = this.rig.isAnimating || this.presentationSpin || playing;
     if (animating || this.rigInteracting) {
       if (continuous) {
         this.fpsAccum.t += gap;
@@ -501,6 +506,10 @@ export class ViewerEngine {
     return this.interactingFlag;
   }
   private interactingFlag = false;
+  // Reproducción del plan: etapas por segundo.
+  private planPlay: { speed: number; loop: boolean; holdUntil: number } | null = null;
+  private stageEmitAt = 0;
+  private selId: string | null = null;
   /** Cambio de perfil automático aplazado hasta que termine la interacción (evita recrear el renderer al arrastrar). */
   private pendingAuto: ConcreteProfile | null = null;
 
@@ -521,6 +530,80 @@ export class ViewerEngine {
     } else {
       this.renderer.render(this.scene, rig.camera);
     }
+  }
+
+  // ───────────── plan de tratamiento ─────────────
+
+  setTeeth(map: Record<string, ToothId>) {
+    this.model?.setTeeth(map);
+    this.refreshSelectionBox();
+    this.invalidate();
+  }
+
+  setPlan(plan: TreatmentPlan | null) {
+    this.planPlay = null;
+    this.model?.setPlan(plan);
+    this.events.emit('stage', { stage: 0, playing: false });
+    this.invalidate();
+  }
+
+  setStage(s: number) {
+    this.model?.setStage(s);
+    this.refreshSelectionBox();
+    this.events.emit('stage', { stage: this.model?.stageValue ?? 0, playing: !!this.planPlay });
+    this.invalidate();
+  }
+
+  setGhost(on: boolean) {
+    this.model?.setGhost(on);
+    this.invalidate();
+  }
+
+  /** Reproduce las etapas (etapas por segundo). Con «reducir movimiento» salta de etapa en etapa sin interpolar. */
+  playPlan(speed = 1, loop = false) {
+    if (!this.model) return;
+    this.planPlay = { speed, loop, holdUntil: 0 };
+    this.events.emit('stage', { stage: this.model.stageValue, playing: true });
+    this.invalidate();
+  }
+
+  pausePlan() {
+    if (!this.planPlay) return;
+    this.planPlay = null;
+    this.events.emit('stage', { stage: this.model?.stageValue ?? 0, playing: false });
+  }
+
+  get isPlanPlaying(): boolean {
+    return this.planPlay !== null;
+  }
+
+  private advancePlan(dt: number, now: number): boolean {
+    const p = this.planPlay;
+    const m = this.model;
+    if (!p || !m) return false;
+    const last = (m.planStageCount ?? 1) - 1;
+    if (now < p.holdUntil) return true;
+    let s = m.stageValue + dt * p.speed;
+    if (s >= last) {
+      if (p.loop) {
+        s = 0;
+        p.holdUntil = now + 700;
+      } else {
+        s = last;
+        this.planPlay = null;
+      }
+    }
+    m.setStage(s);
+    this.refreshSelectionBox();
+    if (now - this.stageEmitAt > 80 || !this.planPlay) {
+      this.stageEmitAt = now;
+      this.events.emit('stage', { stage: s, playing: !!this.planPlay });
+    }
+    return this.planPlay !== null;
+  }
+
+  private refreshSelectionBox() {
+    if (this.selId && this.model) this.overlay.setSelectionBox(this.model.worldBounds([this.selId]));
   }
 
   // ───────────── entrada: clic / doble clic ─────────────
@@ -640,6 +723,8 @@ export class ViewerEngine {
 
   setModel(imported: ImportedModel | null) {
     this.bvhToken++;
+    this.planPlay = null;
+    this.selId = null;
     if (this.model) {
       this.scene.remove(this.model.group);
       this.model.dispose();
@@ -786,6 +871,7 @@ export class ViewerEngine {
   }
 
   setSelection(id: string | null, focus: boolean) {
+    this.selId = id;
     this.model?.setSelection(id, focus);
     this.cachedPickables = null;
     if (id && this.model) this.overlay.setSelectionBox(this.model.worldBounds([id]));

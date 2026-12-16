@@ -94,6 +94,8 @@ kbd {
 .doc { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; padding-left: 4px; }
 .doc-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .doc-meta { color: var(--t3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc-close { display: inline-grid; place-items: center; width: 22px; height: 22px; background: none; border: 0; border-radius: 4px; color: var(--t3); flex: none; align-self: center; }
+.doc-close:hover { background: var(--s3); color: var(--t1); }
 .topbar-actions { display: flex; align-items: center; gap: 2px; }
 
 /* ───────── botones de icono y tooltips ───────── */
@@ -393,3 +395,76 @@ kbd {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+
+/* ───────── dientes, odontograma y seguimiento ───────── */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.callout { background: var(--accent-weak); border: 1px solid var(--accent-line); border-radius: var(--r); padding: 10px 12px; margin: 4px 0 12px; }
+.callout p { margin: 0 0 8px; }
+.odo { position: relative; margin: 14px -4px 6px; padding: 18px 0 10px; display: flex; flex-direction: column; gap: 14px; }
+.odo-side { position: absolute; left: 4px; right: 4px; top: 0; display: flex; justify-content: space-between; color: var(--t3); font-size: 11px; }
+.odo-row { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; }
+.tooth { position: relative; min-width: 0; height: 30px; padding: 0; display: grid; place-items: center; background: var(--s3); border: 1px solid var(--line-2); color: var(--t1); border-radius: 4px; font-size: 10px; font-variant-numeric: tabular-nums; transition: background 0.1s var(--ease), border-color 0.1s var(--ease); }
+.tooth-incisor { height: 30px; border-radius: 6px 6px 3px 3px; }
+.tooth-canine { height: 32px; border-radius: 8px 8px 3px 3px; }
+.tooth-premolar { height: 30px; border-radius: 5px; }
+.tooth-molar { height: 32px; border-radius: 4px; }
+.odo-lower .tooth-incisor, .odo-lower .tooth-canine { border-radius: 3px 3px 6px 6px; }
+.tooth.midline { margin-left: 5px; }
+.tooth:hover:not(:disabled) { border-color: var(--accent); }
+.tooth.is-absent { background: transparent; border-style: dashed; border-color: var(--line); color: var(--t3); cursor: default; }
+.tooth.is-sel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.tooth.is-hidden { opacity: 0.45; text-decoration: line-through; }
+.tooth.is-moved::after { content: ''; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
+.tooth.is-sel.is-moved::after { background: var(--accent-ink); }
+.assign-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
+.assign-list li { display: flex; align-items: center; gap: 8px; }
+.assign-list li > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t2); }
+.select-sm { height: 26px; width: 92px; flex: none; font-size: 12px; }
+.stage-summary { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 6px 0 8px; }
+.stage-summary > div { display: flex; flex-direction: column; }
+.stage-summary span { color: var(--t3); font-size: 12px; }
+.stage-summary b { font-size: 18px; }
+.meter { height: 4px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.meter i, .mini-meter i { display: block; height: 100%; background: var(--accent); }
+.mini-meter { display: block; width: 100%; min-width: 44px; height: 4px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.move-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+.move-table th, .move-table td { padding: 5px 4px; text-align: right; border-bottom: 1px solid var(--line); font-weight: 500; }
+.move-table thead th { color: var(--t3); font-weight: 500; }
+.move-table th:first-child, .move-table td:first-child { text-align: left; }
+.move-table tr.is-sel { background: var(--accent-weak); }
+.row-btn { background: none; border: 0; padding: 2px 4px; border-radius: 4px; color: var(--t1); font-weight: 600; }
+.row-btn:hover:not(:disabled) { background: var(--s3); }
+.row-btn:disabled { color: var(--t3); cursor: default; }
+.timeline-slot { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; pointer-events: none; z-index: 4; padding: 0 12px; }
+.timeline { pointer-events: auto; display: flex; align-items: center; gap: 6px; width: min(720px, 100%); background: rgba(21, 24, 28, 0.95); border: 1px solid var(--line-2); border-radius: 10px; padding: 6px 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
+.tl-btn { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; background: none; border: 0; border-radius: var(--r); color: var(--t2); flex: none; }
+.tl-btn:hover:not(:disabled) { background: var(--s3); color: var(--t1); }
+.tl-btn:disabled { opacity: 0.35; cursor: default; }
+.tl-btn.is-on { color: var(--accent); background: var(--accent-weak); }
+.tl-play { background: var(--accent); color: var(--accent-ink); width: 36px; height: 36px; border-radius: 50%; }
+.tl-play:hover:not(:disabled) { background: #8ab3ff; color: var(--accent-ink); }
+.tl-track { flex: 1; min-width: 80px; display: flex; flex-direction: column; gap: 0; }
+.tl-ticks { display: flex; justify-content: space-between; color: var(--t3); font-size: 11px; margin-top: -2px; }
+.tl-count { color: var(--t1); font-size: 12px; min-width: 40px; text-align: right; }
+.tl-speed { width: 62px; }
+.pane:has(.timeline-slot) .status { bottom: 74px; }
+.pane:has(.timeline-slot) .annot-layer { bottom: 0; }
+@media (max-width: 719px) {
+  .timeline-slot { bottom: 6px; padding: 0 6px; }
+  .tl-speed { display: none; }
+  .pane:has(.timeline-slot) .status { bottom: 66px; }
+}
+
+/* Mapa dental flotante sobre el visor */
+.toothmap { position: absolute; top: 10px; left: 12px; z-index: 3; width: min(470px, calc(100% - 150px)); background: rgba(21, 24, 28, 0.9); border: 1px solid var(--line-2); border-radius: 10px; padding: 0 10px 2px; }
+.toothmap .odo { margin: 0; padding: 20px 0 10px; }
+.toothmap .tooth { height: 34px; font-size: 11px; }
+.toothmap .tooth-canine, .toothmap .tooth-molar { height: 36px; }
+.toothmap-x { position: absolute; top: 2px; right: 2px; z-index: 1; }
+.toothmap .odo-side { right: 26px; }
+.toothmap-pill { position: absolute; top: 10px; left: 12px; z-index: 3; height: 28px; padding: 0 12px; background: rgba(21, 24, 28, 0.9); border: 1px solid var(--line-2); border-radius: 14px; color: var(--t2); font-size: 12px; }
+.toothmap-pill:hover { color: var(--t1); border-color: var(--accent-line); }
+.stage-summary + .meter { margin-bottom: 4px; }
+.meter ~ .switch-row { margin-top: 12px; }
+@media (max-width: 899px) { .toothmap, .toothmap-pill { display: none; } }
+.stage[data-compare='true'] .toothmap, .stage[data-compare='true'] .toothmap-pill { top: 40px; }

@@ -1,3 +1,5 @@
+import { isValidFdi } from './teeth';
+import { parsePlan } from './plan';
 import type { Axis, ModelFormat, OrientationProfile, UnitsInfo, ProviderMetadata } from './types';
 
 /**
@@ -95,6 +97,16 @@ export function parseProviderMetadata(raw: unknown): ProviderMetadata | null {
     }
     out.categories = cats;
   }
+  if (r.teeth && typeof r.teeth === 'object') {
+    const teeth: Record<string, string> = Object.create(null);
+    for (const [k, v] of Object.entries(r.teeth as Record<string, unknown>)) if (isValidFdi(v)) teeth[k.slice(0, 120)] = v;
+    if (Object.keys(teeth).length) out.teeth = teeth;
+  }
+  const plan = parsePlan(r.stages, r.movements);
+  if (plan) {
+    out.stages = plan.stages;
+    out.movements = Object.fromEntries(Object.entries(plan.poses)) as ProviderMetadata['movements'];
+  }
   return Object.keys(out).length ? out : null;
 }
 
@@ -108,6 +120,6 @@ export function formatLength(valueInFileUnits: number, units: UnitsInfo): string
 
 function trim(n: number): string {
   const abs = Math.abs(n);
-  const d = abs >= 100 ? 1 : abs >= 10 ? 2 : abs >= 1 ? 3 : 4;
+  const d = abs >= 100 ? 1 : abs >= 0.1 ? 2 : 3;
   return n.toFixed(d).replace(/\.?0+$/, '');
 }

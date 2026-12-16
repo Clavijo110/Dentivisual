@@ -245,3 +245,63 @@ export function demoParts(subdivisions = 3): GlbPart[] {
     { name: 'Caja', tris: box(40, 4, 24, [0, -12, 4]), color: [0.6, 0.62, 0.66, 1] },
   ];
 }
+
+/** Elipsoide (esfera escalada). */
+export function ellipsoid(subdivisions: number, rx: number, ry: number, rz: number, c: [number, number, number]): Float32Array {
+  const t = icosphere(subdivisions, 1);
+  for (let i = 0; i < t.length; i += 3) {
+    t[i] = t[i] * rx + c[0];
+    t[i + 1] = t[i + 1] * ry + c[1];
+    t[i + 2] = t[i + 2] * rz + c[2];
+  }
+  return t;
+}
+
+const KIND_SIZE = { 1: [4.2, 5, 3], 2: [3.6, 4.6, 3], 3: [3.6, 5.4, 3.6], 4: [3.8, 4.4, 4], 5: [3.8, 4.4, 4], 6: [5, 4.4, 5], 7: [4.8, 4.2, 4.8] };
+
+/**
+ * CASO SINTÉTICO de desarrollo: 28 elipsoides abstractos dispuestos en dos arcos, con números FDI, etapas y movimientos
+ * deterministas. No representa anatomía; sirve para probar selección por diente y seguimiento por etapas.
+ * `named: 'fdi'` → nombres «11»…; `named: 'coded'` → nombres «P01»… y numeración declarada en los metadatos.
+ */
+export function demoCase(opts: { subdivisions?: number; stages?: number; named?: 'fdi' | 'coded' } = {}) {
+  const { subdivisions = 2, stages = 7, named = 'fdi' } = opts;
+  const parts: GlbPart[] = [];
+  const teethMap: Record<string, string> = {};
+  const movements: Record<string, Array<{ t: number[]; q: number[] }>> = {};
+  let k = 0;
+  for (const q of [1, 2, 3, 4]) {
+    for (let n = 1; n <= 7; n++) {
+      const fdi = `${q}${n}`;
+      const upper = q <= 2;
+      const right = q === 1 || q === 4;
+      const phi = 0.12 + (n - 1) * 0.22;
+      const x = (right ? -1 : 1) * 24 * Math.sin(phi);
+      const z = 18 * Math.cos(phi) - 4;
+      const y = upper ? 4 : -4;
+      const [rx, ry, rz] = KIND_SIZE[n as keyof typeof KIND_SIZE];
+      const name = named === 'fdi' ? fdi : `P${String(++k).padStart(2, '0')}`;
+      teethMap[name] = fdi;
+      parts.push({ name, tris: ellipsoid(subdivisions, rx, ry, rz, [x, y, z]), color: upper ? [0.9, 0.88, 0.82, 1] : [0.86, 0.88, 0.9, 1] });
+      // Movimiento planificado: incisivos y caninos se desplazan y giran; premolares poco; molares quietos.
+      if (n <= 5) {
+        const amp = n <= 3 ? 1 : 0.4;
+        const total = { t: [(right ? 1 : -1) * 0.9 * amp, 0, -0.5 * amp * (upper ? 1 : -1)], ang: (n === 1 ? 14 : n === 2 ? -9 : 6) * amp };
+        movements[fdi] = Array.from({ length: stages }, (_, s) => {
+          const f = s / (stages - 1);
+          const a = ((total.ang * f) * Math.PI) / 180;
+          return { t: total.t.map((v) => +(v * f).toFixed(4)), q: [0, +Math.sin(a / 2).toFixed(5), 0, +Math.cos(a / 2).toFixed(5)] };
+        });
+      }
+    }
+  }
+  const metadata = {
+    schema: 'dentivisual/1',
+    orientation: { up: '+Y', front: '+Z' },
+    units: 'mm',
+    ...(named === 'coded' ? { teeth: teethMap } : {}),
+    stages: Array.from({ length: stages }, (_, s) => ({ label: s === 0 ? 'Inicial' : s === stages - 1 ? 'Final' : `Etapa ${s}` })),
+    movements,
+  };
+  return { parts, metadata };
+}

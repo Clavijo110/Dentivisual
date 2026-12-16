@@ -20,6 +20,8 @@ export interface Prefs {
   inertia: boolean;
   approachLimit: number;
   keepView: boolean;
+  rememberModel: boolean;
+  showToothMap: boolean;
   showStats: boolean;
   motion: 'system' | 'reduced' | 'full';
 }
@@ -40,6 +42,8 @@ export const DEFAULT_PREFS: Prefs = {
   inertia: true,
   approachLimit: 0.04,
   keepView: false,
+  rememberModel: true,
+  showToothMap: true,
   showStats: false,
   motion: 'system',
 };
@@ -82,7 +86,7 @@ function sanitize(p: Partial<Prefs> | undefined): Partial<Prefs> {
   if (['free', 'turntable'].includes(p.rotationMode as string)) out.rotationMode = p.rotationMode;
   if (['neutral', 'aces'].includes(p.tone as string)) out.tone = p.tone;
   if (['system', 'reduced', 'full'].includes(p.motion as string)) out.motion = p.motion;
-  for (const k of ['ground', 'grid', 'inertia', 'showStats', 'keepView'] as const) if (typeof p[k] === 'boolean') out[k] = p[k];
+  for (const k of ['ground', 'grid', 'inertia', 'showStats', 'keepView', 'rememberModel', 'showToothMap'] as const) if (typeof p[k] === 'boolean') out[k] = p[k];
   for (const [k, lo, hi] of [
     ['rotateSensitivity', 0.2, 3],
     ['panSensitivity', 0.2, 3],

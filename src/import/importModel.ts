@@ -1,6 +1,7 @@
 import type { ImportedModel } from '../core/model';
 import type { ModelFormat, ModelInfo, ProviderMetadata } from '../core/types';
 import { applyMetadata, parseProviderMetadata } from '../core/orientation';
+import { parsePlan } from '../core/plan';
 import { Box3 } from 'three';
 import { buildTree, partsToObject } from './buildScene';
 import { detectFormat, extensionOf, isModelFileName } from './detect';
@@ -113,7 +114,7 @@ export async function importModel(bundle: ImportBundle, opts: ImportOptions = {}
     check();
     onProgress?.({ stage: 'building', fraction: null });
 
-    const { tree, stats } = buildTree(root, metadata?.categories);
+    const { tree, stats } = buildTree(root, metadata?.categories, metadata?.teeth);
     if (stats.meshes === 0) {
       throw new ImportError('NO_GEOMETRY', `“${src.name}” no contiene geometría visible.`, 'Comprueba que el archivo incluye mallas de triángulos.');
     }
@@ -145,6 +146,7 @@ export async function importModel(bundle: ImportBundle, opts: ImportOptions = {}
       orientation,
       units,
       warnings,
+      plan: parsePlan(metadata?.stages, metadata?.movements) ?? undefined,
     };
     return { root, info };
   } catch (e) {

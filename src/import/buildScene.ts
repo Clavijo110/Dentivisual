@@ -48,7 +48,7 @@ export interface TreeResult {
 }
 
 /** Construye el árbol de componentes y las estadísticas a partir del grafo de escena importado. */
-export function buildTree(root: Object3D, categories?: Record<string, string>): TreeResult {
+export function buildTree(root: Object3D, categories?: Record<string, string>, teeth?: Record<string, string>): TreeResult {
   let counter = 0;
   const materials = new Set<Material>();
   const textures = new Set<Texture>();
@@ -93,6 +93,8 @@ export function buildTree(root: Object3D, categories?: Record<string, string>): 
     };
     const cat = categories && (Object.hasOwn(categories, rawName) ? categories[rawName] : Object.hasOwn(categories, obj.name) ? categories[obj.name] : undefined);
     if (cat) node.category = cat;
+    const tooth = teeth && (Object.hasOwn(teeth, rawName) ? teeth[rawName] : Object.hasOwn(teeth, obj.name) ? teeth[obj.name] : undefined);
+    if (tooth) node.tooth = tooth;
     return node;
   };
 

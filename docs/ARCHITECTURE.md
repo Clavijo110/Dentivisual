@@ -58,6 +58,13 @@ Una `Session` encapsula un motor y un store Zustand propio. Hay dos (A y B) para
 
 El visor ocupa todo el espacio; barra superior mínima, raíl de herramientas, inspector plegable (Componentes, Apariencia, Herramientas, Gráficos, Modelo) y modo inmersivo/presentación. En móvil el raíl pasa abajo y el inspector es una hoja inferior. El cubo de orientación es CSS 3D sincronizado con la cámara sin pasar por React.
 
+## Dientes, plan y persistencia
+
+- `core/teeth.ts` (numeración FDI, sugerencias por nombre) y `core/plan.ts` (poses por etapa, interpolación, desplazamiento y avance) son lógica pura y probada sin DOM.
+- `SceneModel.setTeeth/setPlan/setStage/setGhost`: aplican la pose a la **matriz del nodo** del diente (la geometría no se toca); la silueta inicial comparte la geometría con el diente real. Cambiar de etapa cuesta ≈ 0,1 ms con 573 k triángulos y 28 dientes (medido).
+- `ViewerEngine.playPlan`: la reproducción corre dentro del mismo bucle bajo demanda y el bucle se detiene al terminar.
+- `state/persist.ts`: copia del último modelo y de sus ajustes (cámara, modo, numeración, etapa) en IndexedDB; `Session` la restaura al iniciar sin mostrar el estado vacío.
+
 ## Qué cambiar para…
 
 - Sustituir el motor gráfico: implementar la superficie pública de `ViewerEngine` usada por `Session` (setModel, rig, setDisplayMode, setClip, pick, capture…).

@@ -4,9 +4,9 @@
       "C:\\Users\\Alejandro\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\\node-v24.19.0-win-x64\\node.exe",
       "C:\\Users\\Alejandro\\Desktop\\Dentivisual\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "--project=chromium",
+      "--project=firefox",
       "-g",
-      "navegación 3D"
+      "perfiles de calidad"
     ],
     "configFile": "C:\\Users\\Alejandro\\Desktop\\Dentivisual\\playwright.config.ts",
     "rootDir": "C:/Users/Alejandro/Desktop/Dentivisual/tests/e2e",
@@ -131,7 +131,7 @@
         "metadata": {
           "actualWorkers": 1
         },
-        "name": "chromium",
+        "name": "firefox",
         "testDir": "C:\\Users\\Alejandro\\Desktop\\Dentivisual\\tests\\e2e",
         "snapshotDir": "C:\\Users\\Alejandro\\Desktop\\Dentivisual\\tests\\e2e",
         "testIgnore": [],
@@ -142,7 +142,7 @@
           "trace": "off",
           "screenshot": "off",
           "locale": "es-ES",
-          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
           "viewport": {
             "width": 1440,
             "height": 900
@@ -150,25 +150,22 @@
           "deviceScaleFactor": 1,
           "isMobile": false,
           "hasTouch": false,
-          "defaultBrowserType": "chromium",
+          "defaultBrowserType": "firefox",
           "screen": {
             "width": 1920,
             "height": 1080
           },
-          "channel": "chrome",
           "launchOptions": {
-            "args": [
-              "--use-angle=swiftshader",
-              "--enable-unsafe-swiftshader",
-              "--ignore-gpu-blocklist",
-              "--enable-webgl"
-            ]
+            "firefoxUserPrefs": {
+              "webgl.force-enabled": true,
+              "webgl.disabled": false
+            }
           }
         },
         "dependencies": [],
         "ignoreSnapshots": false,
         "webServer": [],
-        "__projectId": "chromium"
+        "__projectId": "firefox"
       }
     ],
     "quiet": false,
@@ -210,13 +207,13 @@
       "specs": [],
       "suites": [
         {
-          "title": "navegación 3D",
+          "title": "gráficos y rendimiento",
           "file": "viewer.spec.ts",
-          "line": 99,
+          "line": 397,
           "column": 6,
           "specs": [
             {
-              "title": "@smoke rotación, zoom, desplazamiento y restablecer",
+              "title": "@smoke perfiles de calidad cambian resolución y efectos",
               "ok": true,
               "tags": [
                 "smoke"
@@ -226,19 +223,19 @@
                   "timeout": 60000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 24774,
+                      "duration": 11455,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-16T10:58:45.240Z",
+                      "startTime": "2026-12-16T18:40:17.671Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -246,247 +243,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "21fabc857d2aace6b217-d4b956a793bf27500f32",
+              "id": "21fabc857d2aace6b217-17bc384f13405dbbc5af",
               "file": "viewer.spec.ts",
-              "line": 107,
-              "column": 3
-            },
-            {
-              "title": "perspectivas predefinidas y cubo de orientación",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 20940,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-16T10:59:10.599Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "21fabc857d2aace6b217-7d9940ab150f8937fffc",
-              "file": "viewer.spec.ts",
-              "line": 140,
-              "column": 3
-            },
-            {
-              "title": "cámara ortográfica conserva el encuadre",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 13860,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-16T10:59:31.577Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "21fabc857d2aace6b217-b5c9cd54460f0fba17bd",
-              "file": "viewer.spec.ts",
-              "line": 166,
-              "column": 3
-            },
-            {
-              "title": "teclado: flechas giran, + acerca, atajos de vistas",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 13584,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-16T10:59:45.444Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "21fabc857d2aace6b217-c6a07f1328ebf951f8c1",
-              "file": "viewer.spec.ts",
-              "line": 178,
-              "column": 3
-            },
-            {
-              "title": "zoom hacia el puntero mantiene el punto bajo el cursor",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 12283,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-16T10:59:59.087Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "21fabc857d2aace6b217-4a26e099ec1a9d303d95",
-              "file": "viewer.spec.ts",
-              "line": 196,
-              "column": 3
-            },
-            {
-              "title": "conservar la vista al sustituir el modelo (opcional)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 17231,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-16T11:00:11.450Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "21fabc857d2aace6b217-60a1398b0410fa1dace8",
-              "file": "viewer.spec.ts",
-              "line": 225,
-              "column": 3
-            },
-            {
-              "title": "límite de aproximación: no atraviesa la geometría",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 19605,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-16T11:00:28.688Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "21fabc857d2aace6b217-bbcb2000ec3152b86f32",
-              "file": "viewer.spec.ts",
-              "line": 245,
-              "column": 3
-            },
-            {
-              "title": "renderizado bajo demanda: el bucle se detiene en reposo",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 15488,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-16T11:00:48.300Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "21fabc857d2aace6b217-6295929a66ac137c868f",
-              "file": "viewer.spec.ts",
-              "line": 254,
+              "line": 404,
               "column": 3
             }
           ]
@@ -496,9 +255,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-16T10:58:32.843Z",
-    "duration": 151722.43999999997,
-    "expected": 8,
+    "startTime": "2026-12-16T18:40:02.331Z",
+    "duration": 29201.828,
+    "expected": 1,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

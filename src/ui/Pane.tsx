@@ -6,6 +6,10 @@ import { openFilePicker } from '../app/files';
 import { useUI } from '../state/ui';
 import { usePrefs } from '../state/prefs';
 import { ViewCube } from './ViewCube';
+import { useMemo } from 'react';
+import { displacement } from '../core/plan';
+import { Timeline } from './Timeline';
+import { Odontogram } from './Odontogram';
 import { AnnotationLayer } from './AnnotationLayer';
 import { Button, fmtCompact } from './controls';
 
@@ -74,6 +78,8 @@ export function Pane({ session }: { session: Session }) {
           </div>
         )}
         <StatusReadout />
+        <TimelineSlot />
+        {!immersive && <ToothMap />}
         {over && (
           <div className="drop-overlay" aria-hidden="true">
             <span>Suelta para abrir el modelo</span>
@@ -81,6 +87,44 @@ export function Pane({ session }: { session: Session }) {
         )}
       </section>
     </SessionContext.Provider>
+  );
+}
+
+/** Mapa dental flotante: elegir un diente sin abrir el panel. Se puede ocultar; en móvil solo está en el panel. */
+function ToothMap() {
+  const has = useSessionState((s) => s.teethSource !== 'none' && Object.keys(s.teeth).length > 0);
+  const show = usePrefs((p) => p.showToothMap);
+  const plan = useSessionState((s) => s.info?.plan);
+  const moved = useMemo(() => {
+    const set = new Set<string>();
+    if (plan) for (const [t, poses] of Object.entries(plan.poses)) { const d = displacement(poses[poses.length - 1]); if (d.distance > 1e-6 || d.angleDeg > 0.01) set.add(t); }
+    return set;
+  }, [plan]);
+  if (!has) return null;
+  if (!show) {
+    return (
+      <button type="button" className="toothmap-pill" onClick={() => usePrefs.getState().set({ showToothMap: true })} data-testid="toothmap-open">
+        Mostrar dientes
+      </button>
+    );
+  }
+  return (
+    <div className="toothmap" data-testid="toothmap">
+      <button type="button" className="mini-x toothmap-x" aria-label="Ocultar el mapa dental" onClick={() => usePrefs.getState().set({ showToothMap: false })}>
+        <X size={13} />
+      </button>
+      <Odontogram testPrefix="map-tooth" moved={moved} />
+    </div>
+  );
+}
+
+function TimelineSlot() {
+  const has = useSessionState((s) => s.stageCount > 0);
+  if (!has) return null;
+  return (
+    <div className="timeline-slot">
+      <Timeline />
+    </div>
   );
 }
 

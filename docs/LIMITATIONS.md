@@ -18,6 +18,14 @@ Todas las pruebas usan geometría sintética (esferas, cajas) generada por `src/
 | Geometría defectuosa | Mallas con huecos, caras duplicadas, normales invertidas o múltiples islas; el visor las muestra tal cual, sin repararlas. |
 | Formatos | Variantes reales de STL (con color), PLY y OBJ de cada exportador; GLB con KTX2/Basis (no soportado). |
 
+## Dientes y seguimiento: alcance real
+
+- La selección por diente depende de que el archivo traiga **un componente por diente**. No hay segmentación automática de mallas.
+- La numeración FDI debe venir declarada o confirmada por el usuario (nunca se aplica por nombre en silencio). Solo el odontograma de dentición permanente (32) se dibuja; los temporales se pueden asignar pero no aparecen en el odontograma.
+- El plan por etapas usa un formato propio (poses relativas por diente, ver `docs/MODEL-INTEGRATION.md`). **No se ha probado con datos reales de ningún proveedor** ni con el visor web de Archform, cuyo formato no se ha inspeccionado. No hay importación de «un modelo por etapa», archivos ZIP ni animaciones glTF (se ignoran).
+- «Avance» y «desplazamiento» son magnitudes geométricas respecto a la etapa 0; no son métricas clínicas, no incluyen IPR, ataches ni oclusión.
+- **Persistencia**: el último modelo se guarda en IndexedDB del navegador (datos potencialmente clínicos en el dispositivo). Está activada por defecto; se borra con «Quitar modelo» o al desactivar «Recordar». Si el almacenamiento está lleno o bloqueado, la app funciona igual pero no recuerda el modelo. No se cifra.
+
 ## Funciones no implementadas o limitadas (decisión consciente)
 
 - **Superposición de modelos en comparación**: la comparación es lado a lado con cámaras sincronizables. No hay superposición por transparencia porque no existe un registro/alineación validado entre dos modelos; presentarlo como comparación anatómica sería engañoso.

@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { asciiStl, binaryPly, binaryStl, box, buildGlb, demoParts, icosphere, objText } from '../src/dev/synthetic.ts';
+import { asciiStl, binaryPly, binaryStl, box, buildGlb, demoCase, demoParts, icosphere, objText } from '../src/dev/synthetic.ts';
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'tests', 'fixtures', 'generated');
 mkdirSync(out, { recursive: true });
@@ -37,6 +37,17 @@ w(
   }),
 );
 w('fake.glb', 'glTFxxxxxxxxxxxxxxxxxxxxxxxxxxxx');
+// Caso sintético por etapas: nombres FDI sin metadatos (flujo de sugerencia) y nombres neutros con metadatos en sidecar.
+const byName = demoCase({ named: 'fdi' });
+w('case-names.glb', buildGlb(byName.parts));
+const coded = demoCase({ named: 'coded' });
+w('case-meta.glb', buildGlb(coded.parts));
+w('case-meta.dentivisual.json', JSON.stringify(coded.metadata));
+w('case-names.dentivisual.json', JSON.stringify(byName.metadata));
+// Caso denso (≈570 k triángulos) para medir el coste de cambiar de etapa.
+const heavy = demoCase({ named: 'coded', subdivisions: 5, stages: 13 });
+w('case-heavy.glb', buildGlb(heavy.parts));
+w('case-heavy.dentivisual.json', JSON.stringify(heavy.metadata));
 if (process.argv.includes('--stress')) {
   w('stress-8.stl', binaryStl(icosphere(8, 20))); // ~1,3 M triángulos
 }

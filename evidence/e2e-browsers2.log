@@ -1,0 +1,180 @@
+
+Running 57 tests using 1 worker
+
+  ok  1 [edge] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga (32.8s)
+  ok  2 [edge] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (6.2s)
+  ok  3 [edge] › tests\e2e\teeth.spec.ts:15:3 › selección por diente › @smoke los nombres FDI se sugieren y solo se aplican al confirmar (25.2s)
+  ok  4 [edge] › tests\e2e\teeth.spec.ts:103:3 › seguimiento por etapas › @smoke los metadatos declaran dientes y etapas: línea de tiempo disponible (16.1s)
+  ok  5 [edge] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (11.7s)
+  ok  6 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (11.3s)
+  ok  7 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (12.4s)
+  ok  8 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (12.1s)
+  ok  9 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (11.3s)
+  ok 10 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (12.9s)
+  ok 11 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (3.9s)
+  ok 12 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (11.8s)
+  ok 13 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (20.4s)
+  ok 14 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (9.9s)
+  ok 15 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (12.7s)
+  ok 16 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (11.0s)
+  ok 17 [edge] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (25.2s)
+  ok 18 [edge] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (38.3s)
+  ok 19 [edge] › tests\e2e\viewer.spec.ts:483:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (14.1s)
+  x  20 [firefox] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga (5.9s)
+  ok 21 [firefox] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (10.9s)
+  ok 22 [firefox] › tests\e2e\teeth.spec.ts:15:3 › selección por diente › @smoke los nombres FDI se sugieren y solo se aplican al confirmar (11.2s)
+  ok 23 [firefox] › tests\e2e\teeth.spec.ts:103:3 › seguimiento por etapas › @smoke los metadatos declaran dientes y etapas: línea de tiempo disponible (14.8s)
+  ok 24 [firefox] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (14.5s)
+  ok 25 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (21.0s)
+  ok 26 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (22.0s)
+  ok 27 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (22.3s)
+  x  28 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (46.4s)
+  ok 29 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (32.7s)
+  x  30 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (8.6s)
+  ok 31 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (30.4s)
+  ok 32 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (17.7s)
+  ok 33 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (20.6s)
+  ok 34 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (15.9s)
+  ok 35 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (16.7s)
+  x  36 [firefox] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (1.1m)
+  ok 37 [firefox] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (45.6s)
+  ok 38 [firefox] › tests\e2e\viewer.spec.ts:483:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (18.5s)
+  x  39 [webkit] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga (32.0s)
+  ok 40 [webkit] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (5.4s)
+  ok 41 [webkit] › tests\e2e\teeth.spec.ts:15:3 › selección por diente › @smoke los nombres FDI se sugieren y solo se aplican al confirmar (16.5s)
+  ok 42 [webkit] › tests\e2e\teeth.spec.ts:103:3 › seguimiento por etapas › @smoke los metadatos declaran dientes y etapas: línea de tiempo disponible (12.9s)
+  ok 43 [webkit] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (4.8s)
+  ok 44 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (3.5s)
+  ok 45 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (7.8s)
+  ok 46 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (11.9s)
+  ok 47 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (17.5s)
+  ok 48 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (15.7s)
+  ok 49 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (18.7s)
+  ok 50 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (11.0s)
+  ok 51 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (7.7s)
+  ok 52 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (6.2s)
+  ok 53 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (9.0s)
+  ok 54 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (8.0s)
+  ok 55 [webkit] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (18.3s)
+  ok 56 [webkit] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (26.9s)
+  ok 57 [webkit] › tests\e2e\viewer.spec.ts:483:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (9.6s)
+
+
+  1) [firefox] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga 
+
+    Error: page.goto: NS_ERROR_CONNECTION_REFUSED
+    Call log:
+      - navigating to "http://localhost:4173/", waiting until "load"
+
+
+       at helpers.ts:17
+
+      15 |     if (m.type() === 'error') errors.push(`console: ${m.text()}`);
+      16 |   });
+    > 17 |   await page.goto('/');
+         |              ^
+      18 |   await page.waitForFunction(() => !!(window as any).__dentivisual?.sessions.A.engine);
+      19 |   return errors;
+      20 | }
+        at boot (C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\helpers.ts:17:14)
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\persist.spec.ts:26:11
+
+    Error Context: test-results\persist-quitar-modelo-y-re-fd30f-ta-sobreviven-a-una-recarga-firefox\error-context.md
+
+  2) [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj ───
+
+    TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.
+
+       at helpers.ts:27
+
+      25 |
+      26 | export async function waitReady(page: Page, slot: Slot = 'A') {
+    > 27 |   await page.waitForFunction((s) => (window as any).__dentivisual.sessions[s].state.status === 'ready', slot, { timeout: 30_000 });
+         |              ^
+      28 | }
+      29 |
+      30 | export async function waitPicking(page: Page, slot: Slot = 'A') {
+        at waitReady (C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\helpers.ts:27:14)
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\viewer.spec.ts:24:13
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-parts-obj-firefox\error-context.md
+
+  3) [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro 
+
+    Error: page.goto: NS_ERROR_CONNECTION_REFUSED
+    Call log:
+      - navigating to "http://localhost:4173/", waiting until "load"
+
+
+       at helpers.ts:17
+
+      15 |     if (m.type() === 'error') errors.push(`console: ${m.text()}`);
+      16 |   });
+    > 17 |   await page.goto('/');
+         |              ^
+      18 |   await page.waitForFunction(() => !!(window as any).__dentivisual?.sessions.A.engine);
+      19 |   return errors;
+      20 | }
+        at boot (C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\helpers.ts:17:14)
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\viewer.spec.ts:49:13
+
+    Error Context: test-results\viewer-inicio-e-importació-baf4f-notes-txt-con-mensaje-claro-firefox\error-context.md
+
+  4) [firefox] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer 
+
+    Test timeout of 60000ms exceeded while running "beforeEach" hook.
+
+       98 |
+       99 | test.describe('navegación 3D', () => {
+    > 100 |   test.beforeEach(async ({ page }) => {
+          |        ^
+      101 |     await boot(page);
+      102 |     await openFile(page, 'demo.glb');
+      103 |     await waitReady(page);
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\viewer.spec.ts:100:8
+
+    TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.
+
+       at helpers.ts:31
+
+      29 |
+      30 | export async function waitPicking(page: Page, slot: Slot = 'A') {
+    > 31 |   await page.waitForFunction((s) => (window as any).__dentivisual.sessions[s].engine?.isPickingReady, slot, { timeout: 30_000 });
+         |              ^
+      32 | }
+      33 |
+      34 | /** Espera a que el motor quede en reposo (con GL por software el primer arranque puede tardar varios segundos). */
+        at waitPicking (C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\helpers.ts:31:14)
+        at waitIdle (C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\helpers.ts:36:9)
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\viewer.spec.ts:104:11
+
+    Error Context: test-results\viewer-navegación-3D-smoke-94c83-esplazamiento-y-restablecer-firefox\error-context.md
+
+  5) [webkit] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "wireframe"
+    Received: undefined
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+      33 |     const before = (await rigState(page)).quaternion;
+      34 |     // Espera a que se guarden los ajustes (debounce de 1,2 s).
+    > 35 |     await expect.poll(async () => (await savedRecord(page))?.mode, { timeout: 15_000 }).toBe('wireframe');
+         |                                                                                         ^
+      36 |     await expect.poll(async () => (await savedRecord(page))?.hasCamera).toBe(true);
+      37 |
+      38 |     await page.reload();
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\persist.spec.ts:35:89
+
+    Error Context: test-results\persist-quitar-modelo-y-re-fd30f-ta-sobreviven-a-una-recarga-webkit\error-context.md
+
+  5 failed
+    [firefox] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga 
+    [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj ────
+    [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro 
+    [firefox] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer 
+    [webkit] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga 
+  52 passed (18.2m)

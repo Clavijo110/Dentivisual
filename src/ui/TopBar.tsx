@@ -1,4 +1,4 @@
-import { Camera, Download, FolderOpen, Keyboard, Maximize2, Minimize2, PanelRight, Settings2 } from 'lucide-react';
+import { Camera, Download, FolderOpen, X, Keyboard, Maximize2, Minimize2, PanelRight, Settings2 } from 'lucide-react';
 import { useStore } from 'zustand';
 import { sessions } from '../app/Session';
 import { openFilePicker } from '../app/files';
@@ -34,6 +34,20 @@ export function TopBar() {
           <>
             <span className="doc-name" title={info.name}>{info.name}</span>
             <span className="doc-meta">{info.format.toUpperCase()} · {fmtBytes(info.bytes)}</span>
+            <button
+              type="button"
+              className="doc-close"
+              aria-label="Quitar modelo"
+              data-tip="Quitar modelo"
+              data-tip-pos="bottom"
+              data-testid="remove-model"
+              onClick={() => {
+                session.clearModel();
+                useUI.getState().toast('info', 'Modelo quitado de este dispositivo');
+              }}
+            >
+              <X size={14} strokeWidth={2} aria-hidden="true" />
+            </button>
           </>
         ) : loading ? (
           <span className="doc-meta">Abriendo {loading}…</span>

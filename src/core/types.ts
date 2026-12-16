@@ -29,6 +29,8 @@ export interface UnitsInfo {
   source: 'default' | 'metadata' | 'manual';
 }
 
+import type { TreatmentPlan } from './plan';
+
 /** Metadatos opcionales que puede aportar el proveedor (extras de glTF o sidecar JSON). */
 export interface ProviderMetadata {
   schema?: 'dentivisual/1';
@@ -36,6 +38,11 @@ export interface ProviderMetadata {
   units?: Exclude<LengthUnit, 'unknown'>;
   /** Etiquetas de componentes por nombre de nodo. Nunca se infieren. */
   categories?: Record<string, string>;
+  /** Número FDI de cada componente, por nombre de nodo. */
+  teeth?: Record<string, string>;
+  /** Etapas del plan y movimiento de cada diente (ver core/plan.ts). */
+  stages?: Array<{ label?: string }>;
+  movements?: Record<string, Array<{ t: [number, number, number]; q?: [number, number, number, number] }>>;
 }
 
 export interface ComponentNode {
@@ -47,6 +54,8 @@ export interface ComponentNode {
   vertices: number;
   /** Categoría solo si el proveedor la declaró; nunca inferida del nombre. */
   category?: string;
+  /** Número FDI solo si el proveedor lo declaró. */
+  tooth?: string;
 }
 
 export interface ComponentState {
@@ -80,6 +89,8 @@ export interface ModelInfo {
   orientation: OrientationProfile;
   units: UnitsInfo;
   warnings: string[];
+  /** Plan por etapas aportado por el proveedor (metadatos). */
+  plan?: TreatmentPlan;
 }
 
 export interface ViewState {

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type InspectorTab = 'components' | 'appearance' | 'tools' | 'graphics' | 'model';
+export type InspectorTab = 'components' | 'teeth' | 'progress' | 'appearance' | 'tools' | 'graphics' | 'model';
 export type SlotId = 'A' | 'B';
 
 export interface Toast {

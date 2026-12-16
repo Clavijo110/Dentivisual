@@ -1,4 +1,8 @@
-import { Layers3, ListTree, Palette, SlidersHorizontal, Info, X } from 'lucide-react';
+import { Layers3, ListTree, Palette, SlidersHorizontal, Info, TrendingUp, X } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { ToothIcon } from './icons';
+import { TeethPanel } from './panels/TeethPanel';
+import { ProgressPanel } from './panels/ProgressPanel';
 import { sessions } from '../app/Session';
 import { SessionContext } from '../app/useSession';
 import { useUI, type InspectorTab } from '../state/ui';
@@ -8,8 +12,10 @@ import { GraphicsPanel } from './panels/GraphicsPanel';
 import { ModelPanel } from './panels/ModelPanel';
 import { ToolsPanel } from './panels/ToolsPanel';
 
-const TABS: Array<{ id: InspectorTab; label: string; icon: typeof Layers3 }> = [
+const TABS: Array<{ id: InspectorTab; label: string; icon: ComponentType<{ size?: number; strokeWidth?: number }> }> = [
   { id: 'components', label: 'Componentes', icon: ListTree },
+  { id: 'teeth', label: 'Dientes', icon: ToothIcon },
+  { id: 'progress', label: 'Seguimiento', icon: TrendingUp },
   { id: 'appearance', label: 'Apariencia', icon: Palette },
   { id: 'tools', label: 'Herramientas', icon: Layers3 },
   { id: 'graphics', label: 'Gráficos', icon: SlidersHorizontal },
@@ -54,6 +60,8 @@ export function Inspector() {
       <div className="inspector-scroll" role="tabpanel" id="inspector-panel" aria-labelledby={`tab-${tab}`}>
         <SessionContext.Provider value={session}>
           {tab === 'components' && <ComponentsPanel />}
+          {tab === 'teeth' && <TeethPanel />}
+          {tab === 'progress' && <ProgressPanel />}
           {tab === 'appearance' && <AppearancePanel />}
           {tab === 'tools' && <ToolsPanel />}
           {tab === 'graphics' && <GraphicsPanel />}

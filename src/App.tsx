@@ -6,6 +6,7 @@ import { exitImmersive, useShortcuts } from './app/shortcuts';
 import { useUI } from './state/ui';
 import { prefersReducedMotion, usePrefs } from './state/prefs';
 import { ACCEPT_ATTR } from './import/limits';
+import { hasSavedHint } from './state/persist';
 import { Inspector } from './ui/Inspector';
 import { Pane } from './ui/Pane';
 import { Rail } from './ui/Rail';
@@ -19,6 +20,10 @@ export function App() {
   const inspectorOpen = useUI((s) => s.inspectorOpen);
   const dragging = useUI((s) => s.dragging);
   useShortcuts();
+  // Si el panel B tenía un modelo guardado, se reabre la comparación.
+  useEffect(() => {
+    if (hasSavedHint('B') && usePrefs.getState().rememberModel) useUI.getState().set({ compare: true });
+  }, []);
   const motion = usePrefs((p) => p.motion);
   useEffect(() => {
     document.documentElement.dataset.motion = prefersReducedMotion(motion) ? 'reduced' : 'full';

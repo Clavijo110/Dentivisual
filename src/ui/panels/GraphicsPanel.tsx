@@ -60,6 +60,7 @@ export function GraphicsPanel() {
         <Slider label="Sensibilidad de desplazamiento" value={p.panSensitivity} min={0.25} max={2.5} step={0.05} format={(v) => `${v.toFixed(2)}×`} onChange={(v) => p.set({ panSensitivity: v })} />
         <Slider label="Límite de aproximación" value={p.approachLimit} min={0.01} max={0.2} step={0.005} format={(v) => `${(v * 100).toFixed(1)} % del radio`} onChange={(v) => p.set({ approachLimit: v })} />
         <Switch label="Conservar la vista al cambiar de modelo" hint="Útil para comparar modelos desde el mismo ángulo" checked={p.keepView} onChange={(v) => p.set({ keepView: v })} testId="keep-view" />
+        <Switch label="Mostrar el mapa dental sobre el visor" checked={p.showToothMap} onChange={(v) => p.set({ showToothMap: v })} />
         <Switch label="Inercia al soltar" checked={p.inertia} onChange={(v) => p.set({ inertia: v })} />
         <Segmented label="Animaciones" caption="Animaciones" value={p.motion} options={[{ value: 'system', label: 'Sistema', hint: 'Respeta la preferencia del sistema operativo' }, { value: 'reduced', label: 'Reducidas' }, { value: 'full', label: 'Completas' }]} onChange={(v) => p.set({ motion: v })} />
       </Section>

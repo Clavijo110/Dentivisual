@@ -1,0 +1,111 @@
+
+Running 74 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\a11y.spec.ts:9:3 › accesibilidad (axe-core) › estado vacío (13.4s)
+  ok  2 [chromium] › tests\e2e\a11y.spec.ts:15:3 › accesibilidad (axe-core) › con modelo y panel abierto (31.1s)
+  ok  3 [chromium] › tests\e2e\a11y.spec.ts:27:3 › accesibilidad (axe-core) › foco visible y navegación por teclado hasta el visor (18.5s)
+  ok  4 [chromium] › tests\e2e\a11y.spec.ts:48:3 › accesibilidad (axe-core) › preferencia de movimiento reducido desactiva transiciones de cámara (13.1s)
+  ok  5 [chromium] › tests\e2e\persist.spec.ts:25:3 › quitar modelo y recordarlo al recargar › @smoke el modelo y la vista sobreviven a una recarga (33.1s)
+  ok  6 [chromium] › tests\e2e\persist.spec.ts:49:3 › quitar modelo y recordarlo al recargar › quitar modelo lo borra del dispositivo y no reaparece al recargar (26.7s)
+  ok  7 [chromium] › tests\e2e\persist.spec.ts:62:3 › quitar modelo y recordarlo al recargar › desactivar «Recordar» borra lo guardado (19.2s)
+  ok  8 [chromium] › tests\e2e\persist.spec.ts:74:3 › quitar modelo y recordarlo al recargar › un archivo guardado dañado se descarta sin bloquear la app (25.7s)
+  ok  9 [chromium] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (11.7s)
+  ok 10 [chromium] › tests\e2e\pwa.spec.ts:37:3 › PWA › el service worker precachea la aplicación y funciona sin conexión (36.1s)
+  ok 11 [chromium] › tests\e2e\pwa.spec.ts:65:3 › PWA › un navegador de escritorio la considera instalable (sin errores de instalabilidad) (13.2s)
+  ok 12 [chromium] › tests\e2e\pwa.spec.ts:74:3 › PWA › aparece el botón de instalar cuando el navegador lo ofrece (17.3s)
+  ok 13 [chromium] › tests\e2e\pwa.spec.ts:90:3 › PWA › la ayuda explica cómo instalarla (5.9s)
+  ok 14 [chromium] › tests\e2e\teeth.spec.ts:15:3 › selección por diente › @smoke los nombres FDI se sugieren y solo se aplican al confirmar (21.5s)
+  x  15 [chromium] › tests\e2e\teeth.spec.ts:31:3 › selección por diente › elegir un diente en el odontograma y sobre el modelo (44.1s)
+  ok 16 [chromium] › tests\e2e\teeth.spec.ts:66:3 › selección por diente › ocultar arcada superior e inferior (15.0s)
+  ok 17 [chromium] › tests\e2e\teeth.spec.ts:81:3 › selección por diente › asignación manual: un número solo puede estar en un componente (15.1s)
+  ok 18 [chromium] › tests\e2e\teeth.spec.ts:103:3 › seguimiento por etapas › @smoke los metadatos declaran dientes y etapas: línea de tiempo disponible (17.6s)
+  ok 19 [chromium] › tests\e2e\teeth.spec.ts:117:3 › seguimiento por etapas › avanzar etapas mueve los dientes planificados y no los demás (22.1s)
+  ok 20 [chromium] › tests\e2e\teeth.spec.ts:140:3 › seguimiento por etapas › reproducir avanza solo, se detiene al final y puede repetir (55.8s)
+  ok 21 [chromium] › tests\e2e\teeth.spec.ts:153:3 › seguimiento por etapas › la posición inicial se puede ver como silueta translúcida (25.7s)
+  ok 22 [chromium] › tests\e2e\teeth.spec.ts:166:3 › seguimiento por etapas › el sidecar también habilita el plan con nombres FDI tras confirmar la numeración (15.6s)
+  ok 23 [chromium] › tests\e2e\teeth.spec.ts:180:3 › seguimiento por etapas › sin plan, el seguimiento explica qué falta (10.9s)
+  ok 24 [chromium] › tests\e2e\teeth.spec.ts:189:3 › seguimiento por etapas › la numeración confirmada y la etapa sobreviven a una recarga (24.1s)
+  ok 25 [chromium] › tests\e2e\teeth.spec.ts:218:3 › mapa dental sobre el visor › elegir dientes desde el visor sin abrir el panel y ocultarlo (41.3s)
+  ok 26 [chromium] › tests\e2e\teeth.spec.ts:238:3 › rendimiento del seguimiento › cambiar de etapa es barato incluso con ~570 k triángulos y 28 dientes (24.4s)
+  ok 27 [chromium] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (20.6s)
+  ok 28 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (11.2s)
+  ok 29 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (17.0s)
+  ok 30 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (13.3s)
+  ok 31 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (13.5s)
+  ok 32 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (12.4s)
+  ok 33 [chromium] › tests\e2e\viewer.spec.ts:32:3 › inicio e importación › OBJ conserva sus grupos como componentes (11.3s)
+  ok 34 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (7.2s)
+  ok 35 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (14.8s)
+  ok 36 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (9.9s)
+  ok 37 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (10.0s)
+  ok 38 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (16.6s)
+  ok 39 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (6.5s)
+  ok 40 [chromium] › tests\e2e\viewer.spec.ts:56:3 › inicio e importación › un archivo inválido no destruye el modelo cargado (11.5s)
+  ok 41 [chromium] › tests\e2e\viewer.spec.ts:65:3 › inicio e importación › arrastrar y soltar abre el modelo (18.2s)
+  ok 42 [chromium] › tests\e2e\viewer.spec.ts:82:3 › inicio e importación › los metadatos del proveedor verifican orientación y unidades (12.0s)
+  ok 43 [chromium] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (20.7s)
+  ok 44 [chromium] › tests\e2e\viewer.spec.ts:140:3 › navegación 3D › perspectivas predefinidas y cubo de orientación (22.6s)
+  ok 45 [chromium] › tests\e2e\viewer.spec.ts:166:3 › navegación 3D › cámara ortográfica conserva el encuadre (16.2s)
+  ok 46 [chromium] › tests\e2e\viewer.spec.ts:178:3 › navegación 3D › teclado: flechas giran, + acerca, atajos de vistas (14.1s)
+  ok 47 [chromium] › tests\e2e\viewer.spec.ts:196:3 › navegación 3D › zoom hacia el puntero mantiene el punto bajo el cursor (12.8s)
+  ok 48 [chromium] › tests\e2e\viewer.spec.ts:225:3 › navegación 3D › conservar la vista al sustituir el modelo (opcional) (19.3s)
+  ok 49 [chromium] › tests\e2e\viewer.spec.ts:245:3 › navegación 3D › límite de aproximación: no atraviesa la geometría (24.2s)
+  ok 50 [chromium] › tests\e2e\viewer.spec.ts:254:3 › navegación 3D › renderizado bajo demanda: el bucle se detiene en reposo (18.0s)
+  ok 51 [chromium] › tests\e2e\viewer.spec.ts:284:3 › apariencia y componentes › modos de visualización no alteran la geometría (34.5s)
+  ok 52 [chromium] › tests\e2e\viewer.spec.ts:301:3 › apariencia y componentes › transparencia global y por componente (25.4s)
+  ok 53 [chromium] › tests\e2e\viewer.spec.ts:317:3 › apariencia y componentes › visibilidad, aislar, mostrar todo y selección por clic (24.8s)
+  ok 54 [chromium] › tests\e2e\viewer.spec.ts:339:3 › apariencia y componentes › medir distancia y colocar marcadores (17.3s)
+  ok 55 [chromium] › tests\e2e\viewer.spec.ts:354:3 › apariencia y componentes › medición con unidad verificada muestra unidades físicas (15.5s)
+  ok 56 [chromium] › tests\e2e\viewer.spec.ts:365:3 › apariencia y componentes › sección: activa un plano y recorta visualmente (17.7s)
+  ok 57 [chromium] › tests\e2e\viewer.spec.ts:382:3 › apariencia y componentes › calibración manual de orientación requiere confirmación explícita (18.1s)
+  ok 58 [chromium] › tests\e2e\viewer.spec.ts:404:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (36.7s)
+  ok 59 [chromium] › tests\e2e\viewer.spec.ts:423:3 › gráficos y rendimiento › ajuste manual sobrescribe el perfil sin tocar la geometría (16.1s)
+  ok 60 [chromium] › tests\e2e\viewer.spec.ts:433:3 › gráficos y rendimiento › estabilidad al cargar y sustituir modelos repetidamente (sin fugas de GPU) (34.5s)
+  ok 61 [chromium] › tests\e2e\viewer.spec.ts:453:3 › gráficos y rendimiento › recuperación tras pérdida del contexto gráfico (22.1s)
+  ok 62 [chromium] › tests\e2e\viewer.spec.ts:468:3 › gráficos y rendimiento › captura de imagen genera un PNG (15.5s)
+  ok 63 [chromium] › tests\e2e\viewer.spec.ts:483:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (15.1s)
+  ok 64 [chromium] › tests\e2e\viewer.spec.ts:493:3 › modos de interfaz › modo presentación usa iluminación de estudio y gira con espacio (19.6s)
+  ok 65 [chromium] › tests\e2e\viewer.spec.ts:505:3 › modos de interfaz › pantalla completa (14.9s)
+  ok 66 [chromium] › tests\e2e\viewer.spec.ts:513:3 › modos de interfaz › comparación: dos paneles con cámaras sincronizadas (52.8s)
+  ok 67 [chromium] › tests\e2e\viewer.spec.ts:541:3 › modos de interfaz › atajos: ayuda y panel (14.1s)
+  ok 68 [chromium] › tests\e2e\viewer.spec.ts:553:3 › responsive y táctil › @mobile diseño móvil: panel inferior y visor protagonista (15.4s)
+  ok 69 [chromium] › tests\e2e\viewer.spec.ts:570:3 › responsive y táctil › @mobile gestos táctiles: un dedo gira, dos dedos acercan (20.6s)
+  ok 70 [chromium] › tests\e2e\viewer.spec.ts:609:3 › responsive y táctil › responsive de escritorio a móvil: sin desbordes (23.8s)
+  ok 71 [mobile] › tests\e2e\viewer.spec.ts:553:3 › responsive y táctil › @mobile diseño móvil: panel inferior y visor protagonista (27.6s)
+  ok 72 [mobile] › tests\e2e\viewer.spec.ts:570:3 › responsive y táctil › @mobile gestos táctiles: un dedo gira, dos dedos acercan (11.4s)
+  ok 73 [tablet] › tests\e2e\viewer.spec.ts:553:3 › responsive y táctil › @mobile diseño móvil: panel inferior y visor protagonista (21.8s)
+  ok 74 [tablet] › tests\e2e\viewer.spec.ts:570:3 › responsive y táctil › @mobile gestos táctiles: un dedo gira, dos dedos acercan (11.5s)
+
+
+  1) [chromium] › tests\e2e\teeth.spec.ts:31:3 › selección por diente › elegir un diente en el odontograma y sobre el modelo 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.tooth.is-sel')
+    Expected: 1
+    Received: 2
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.tooth.is-sel') with timeout 10000ms
+      - waiting for locator('.tooth.is-sel')
+        23 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      61 |     await page.mouse.click(pt!.x, pt!.y);
+      62 |     await page.getByTestId('tab-teeth').click();
+    > 63 |     await expect(page.locator('.tooth.is-sel')).toHaveCount(1);
+         |                                                 ^
+      64 |   });
+      65 |
+      66 |   test('ocultar arcada superior e inferior', async ({ page }) => {
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\teeth.spec.ts:63:49
+
+    Error Context: test-results\teeth-selección-por-diente-ed4c7-ontograma-y-sobre-el-modelo-chromium\error-context.md
+
+  Slow test file: [chromium] › tests\e2e\viewer.spec.ts (13.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [chromium] › tests\e2e\teeth.spec.ts:31:3 › selección por diente › elegir un diente en el odontograma y sobre el modelo 
+  73 passed (25.2m)

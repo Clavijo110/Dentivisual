@@ -25,6 +25,9 @@ import { isValidViewState } from '../engine/CameraRig';
 import { bundleFromFiles, importModel, type ImportBundle, type ImportProgress } from '../import/importModel';
 import { ImportError, toImportError } from '../import/errors';
 import { prefersReducedMotion, usePrefs, type Prefs } from '../state/prefs';
+import { LocalFileSource } from '../import/sources';
+import { suggestTeethFromNames, toothArch, isValidFdi, type Arch } from '../core/teeth';
+import { deleteModel, hasSavedHint, persistSupported, readModel, saveModel, updateExtras, type SavedExtras, type SavedModel } from '../state/persist';
 import type { SlotId } from '../state/ui';
 import { useUI } from '../state/ui';
 
@@ -68,13 +71,24 @@ export interface SessionState {
   contextLost: boolean;
   pickingReady: boolean;
   engineReady: boolean;
+  /** Número FDI por componente. */
+  teeth: Record<string, string>;
+  teethSource: 'none' | 'metadata' | 'manual';
+  /** Sugerencias por nombre, pendientes de confirmar por el usuario. */
+  toothSuggestions: Record<string, string>;
+  stageCount: number;
+  stage: number;
+  playing: boolean;
+  speed: number;
+  loop: boolean;
+  ghost: boolean;
 }
 
-const initial = (id: SlotId): SessionState => ({
+const initial = (id: SlotId, restoring = false): SessionState => ({
   id,
-  status: 'empty',
-  progress: null,
-  loadingName: null,
+  status: restoring ? 'loading' : 'empty',
+  progress: restoring ? { stage: 'reading', fraction: null } : null,
+  loadingName: restoring ? 'último modelo' : null,
   error: null,
   info: null,
   orientation: null,
@@ -97,6 +111,15 @@ const initial = (id: SlotId): SessionState => ({
   contextLost: false,
   pickingReady: false,
   engineReady: false,
+  teeth: {},
+  teethSource: 'none',
+  toothSuggestions: {},
+  stageCount: 0,
+  stage: 0,
+  playing: false,
+  speed: 1,
+  loop: false,
+  ghost: false,
 });
 
 let uid = 1;
@@ -113,8 +136,15 @@ export class Session {
   private lastPrefs: Prefs | null = null;
   private loadToken = 0;
 
+  private lastBundle: ImportBundle | null = null;
+  private extrasTimer = 0;
+  private restorePending: boolean;
+  private warnedStorage = false;
+
   constructor(readonly id: SlotId) {
-    this.store = createStore<SessionState>(() => initial(id));
+    // Si hay un modelo guardado, el estado inicial es «cargando» para no parpadear el estado vacío.
+    this.restorePending = persistSupported && hasSavedHint(id) && usePrefs.getState().rememberModel;
+    this.store = createStore<SessionState>(() => initial(id, this.restorePending));
   }
 
   get state(): SessionState {
@@ -140,14 +170,118 @@ export class Session {
       engine.events.on('contextLost', () => this.set({ contextLost: true })),
       engine.events.on('contextRestored', () => this.set({ contextLost: false })),
       engine.events.on('bvh', ({ ready }) => this.set({ pickingReady: ready })),
+      engine.events.on('stage', ({ stage, playing }) => this.set({ stage, playing })),
     );
     engine.rig.onUserInput = () => {
       if (this.state.viewId !== 'custom') this.set({ viewId: 'custom' });
     };
+    // Guarda cámara, modo y ajustes poco después de cada cambio, y al ocultar la pestaña.
+    const unsubStore = this.store.subscribe((s, p) => {
+      if (s.displayMode !== p.displayMode || s.globalOpacity !== p.globalOpacity || s.orientation !== p.orientation || s.units !== p.units || s.components !== p.components || s.teeth !== p.teeth || s.stage !== p.stage) this.scheduleExtras();
+    });
+    const offCam = engine.rig.onChange(() => this.scheduleExtras());
+    const flush = () => document.visibilityState === 'hidden' && this.flushExtras();
+    document.addEventListener('visibilitychange', flush);
+    window.addEventListener('pagehide', flush);
+    this.subs.push(unsubStore, offCam, () => document.removeEventListener('visibilitychange', flush), () => window.removeEventListener('pagehide', flush));
     this.set({ engineReady: true, profile: engine.activeProfile });
+    if (this.restorePending) {
+      this.restorePending = false;
+      void this.restore();
+    }
+  }
+
+  // ───────────── persistencia local ─────────────
+
+  private async persistBundle(b: ImportBundle) {
+    if (!persistSupported || !usePrefs.getState().rememberModel || !(b.primary instanceof LocalFileSource)) return;
+    const files = [{ name: b.primary.name, type: b.primary.blob.type, blob: b.primary.blob as Blob }];
+    for (const [name, f] of b.resources ?? []) files.push({ name, type: f.type, blob: f });
+    try {
+      await saveModel({ slot: this.id, name: b.primary.name, savedAt: Date.now(), primary: b.primary.name, files, metadata: b.metadata ?? null, extras: this.collectExtras() });
+    } catch {
+      if (!this.warnedStorage) {
+        this.warnedStorage = true;
+        useUI.getState().toast('info', 'No se pudo recordar el modelo (almacenamiento lleno o bloqueado). Funciona igual, pero no se conservará al recargar.');
+      }
+    }
+  }
+
+  private collectExtras(): SavedExtras {
+    const s = this.state;
+    return {
+      camera: this.engine?.getViewState(),
+      displayMode: s.displayMode,
+      globalOpacity: s.globalOpacity,
+      orientation: s.orientation ? { up: s.orientation.up, front: s.orientation.front, verified: s.orientation.verified, source: s.orientation.source } : undefined,
+      units: s.units ?? undefined,
+      hidden: Object.entries(s.components).filter(([, c]) => !c.visible).map(([id]) => id),
+      teeth: s.teethSource === 'manual' ? s.teeth : undefined,
+      teethSource: s.teethSource,
+      stage: s.stageCount ? s.stage : undefined,
+    };
+  }
+
+  private scheduleExtras() {
+    if (this.state.status !== 'ready' || !persistSupported || !usePrefs.getState().rememberModel) return;
+    window.clearTimeout(this.extrasTimer);
+    this.extrasTimer = window.setTimeout(() => this.flushExtras(), 1200);
+  }
+
+  private flushExtras() {
+    window.clearTimeout(this.extrasTimer);
+    if (this.state.status !== 'ready' || !this.lastBundle || !usePrefs.getState().rememberModel) return;
+    void updateExtras(this.id, this.collectExtras()).catch(() => undefined);
+  }
+
+  /** Reabre el modelo guardado tras recargar la página. */
+  private async restore() {
+    try {
+      const rec = await readModel(this.id);
+      if (!rec) throw new Error('sin registro');
+      this.set({ loadingName: rec.name });
+      const toFile = (f: SavedModel['files'][number]) => new File([f.blob], f.name, { type: f.type });
+      const primary = rec.files.find((f) => f.name === rec.primary) ?? rec.files[0];
+      const resources = new Map<string, File>(rec.files.filter((f) => f !== primary).map((f) => [f.name.toLowerCase(), toFile(f)]));
+      await this.load({ primary: new LocalFileSource(toFile(primary)), resources, metadata: rec.metadata }, { restore: rec });
+    } catch {
+      await deleteModel(this.id);
+      this.set({ ...initial(this.id), engineReady: this.state.engineReady, profile: this.state.profile });
+    }
+  }
+
+  private applyExtras(x: SavedExtras) {
+    const e = this.engine;
+    const m = e?.model;
+    if (!e || !m) return;
+    if (x.orientation && (x.orientation.up !== m.info.orientation.up || x.orientation.front !== m.info.orientation.front || x.orientation.verified !== m.info.orientation.verified)) {
+      m.info.orientation = { up: x.orientation.up, front: x.orientation.front, verified: x.orientation.verified, source: x.orientation.source };
+      this.set({ orientation: m.info.orientation });
+      e.recalibrate();
+    }
+    if (x.units) {
+      m.info.units = x.units;
+      this.set({ units: x.units });
+    }
+    if (x.displayMode && ['original', 'solid', 'neutral', 'wireframe', 'normals'].includes(x.displayMode)) this.setDisplayMode(x.displayMode as DisplayMode);
+    if (typeof x.globalOpacity === 'number') this.setGlobalOpacity(x.globalOpacity);
+    if (x.teethSource === 'manual' && x.teeth) {
+      const ok = Object.fromEntries(Object.entries(x.teeth).filter(([id, t]) => m.states.has(id) && isValidFdi(t)));
+      this.set({ teeth: ok, teethSource: 'manual', toothSuggestions: {} });
+      e.setTeeth(ok);
+    }
+    if (typeof x.stage === 'number' && this.state.stageCount) this.setStage(x.stage);
+    for (const id of x.hidden ?? []) if (m.states.has(id)) m.setVisible(id, false);
+    this.syncComponents();
+    if (x.camera && isValidViewState(x.camera)) {
+      e.rig.setState(x.camera, false);
+      this.set({ cameraMode: x.camera.mode, viewId: 'custom' });
+    }
   }
 
   detach() {
+    this.flushExtras();
+    window.clearTimeout(this.extrasTimer);
     this.loadToken++;
     this.lastPrefs = null;
     this.abort?.abort();
@@ -164,6 +298,10 @@ export class Session {
     const last = this.lastPrefs;
     this.lastPrefs = p;
     const changed = <K extends keyof Prefs>(k: K) => !last || last[k] !== p[k];
+    if (last && changed('rememberModel')) {
+      if (!p.rememberModel) void deleteModel(this.id);
+      else if (this.lastBundle && this.state.status === 'ready') void this.persistBundle(this.lastBundle);
+    }
     if (changed('background')) e.setBackground(p.background);
     if (changed('lighting')) e.setLightingMode(p.lighting);
     if (changed('ground') || changed('grid')) e.setGround(p.ground, p.grid);
@@ -213,7 +351,7 @@ export class Session {
     }
   }
 
-  async load(bundle: ImportBundle) {
+  async load(bundle: ImportBundle, opts: { restore?: SavedModel } = {}) {
     const engine = this.engine;
     if (!engine) return;
     this.abort?.abort();
@@ -246,13 +384,125 @@ export class Session {
         viewId: keep ? 'custom' : 'three-quarter',
       });
       this.syncComponents();
+      this.initTeethAndPlan(imported.info);
+      this.lastBundle = bundle;
+      if (opts.restore) this.applyExtras(opts.restore.extras);
+      else void this.persistBundle(bundle);
     } catch (e) {
       if (token !== this.loadToken) return;
+      if (opts.restore) void deleteModel(this.id);
       const err = toImportError(e);
       if (err.code === 'CANCELLED') {
         this.set({ status: this.state.info ? 'ready' : 'empty', progress: null, loadingName: null });
       } else this.fail(err);
     }
+  }
+
+  /** Dientes declarados por el proveedor (verificados) o sugerencias por nombre (a confirmar), y plan por etapas. */
+  private initTeethAndPlan(info: ModelInfo) {
+    const flat: ComponentNode[] = [];
+    const walk = (nodes: ComponentNode[]) => nodes.forEach((n) => (flat.push(n), walk(n.children)));
+    walk(info.tree);
+    const declared = Object.fromEntries(flat.filter((n) => n.tooth).map((n) => [n.id, n.tooth!]));
+    const hasDeclared = Object.keys(declared).length > 0;
+    const suggestions = hasDeclared ? {} : suggestTeethFromNames(flat.filter((n) => n.kind === 'mesh' || n.children.length === 0 || /^\D*\d{2}$/.test(n.name)).map((n) => ({ id: n.id, name: n.name })));
+    this.set({
+      teeth: declared,
+      teethSource: hasDeclared ? 'metadata' : 'none',
+      toothSuggestions: suggestions,
+      stageCount: info.plan?.stages.length ?? 0,
+      stage: 0,
+      playing: false,
+    });
+    this.engine?.setTeeth(declared);
+    this.engine?.setPlan(info.plan ?? null);
+  }
+
+  // ───────────── dientes ─────────────
+
+  applyToothSuggestions() {
+    const sug = this.state.toothSuggestions;
+    if (!Object.keys(sug).length) return;
+    this.set({ teeth: sug, teethSource: 'manual', toothSuggestions: {} });
+    this.engine?.setTeeth(sug);
+  }
+
+  /** Asigna (o quita, con null) un número FDI a un componente; un número solo puede estar en un componente. */
+  assignTooth(componentId: string, tooth: string | null) {
+    const next = { ...this.state.teeth };
+    if (tooth) {
+      if (!isValidFdi(tooth)) return;
+      for (const [id, t] of Object.entries(next)) if (t === tooth) delete next[id];
+      next[componentId] = tooth;
+    } else delete next[componentId];
+    this.set({ teeth: next, teethSource: Object.keys(next).length ? 'manual' : 'none' });
+    this.engine?.setTeeth(next);
+  }
+
+  clearTeeth() {
+    this.set({ teeth: {}, teethSource: 'none' });
+    this.engine?.setTeeth({});
+  }
+
+  toothComponent(tooth: string): string | null {
+    for (const [id, t] of Object.entries(this.state.teeth)) if (t === tooth) return id;
+    return null;
+  }
+
+  selectTooth(tooth: string) {
+    const id = this.toothComponent(tooth);
+    if (id) this.select(this.state.selectedId === id ? null : id);
+  }
+
+  setArchVisible(arch: Arch, visible: boolean) {
+    const m = this.engine?.model;
+    if (!m) return;
+    for (const [id, t] of Object.entries(this.state.teeth)) if (toothArch(t) === arch) m.setVisible(id, visible);
+    this.syncComponents();
+  }
+
+  isolateTooth(tooth: string) {
+    const id = this.toothComponent(tooth);
+    if (id) this.isolate(id);
+  }
+
+  // ───────────── seguimiento por etapas ─────────────
+
+  setStage(stage: number) {
+    const e = this.engine;
+    if (!e || !this.state.stageCount) return;
+    e.pausePlan();
+    e.setStage(stage);
+    this.set({ stage: e.model?.stageValue ?? stage, playing: false });
+  }
+
+  stepStage(delta: number) {
+    this.setStage(Math.round(this.state.stage) + delta);
+  }
+
+  togglePlay() {
+    const e = this.engine;
+    if (!e || !this.state.stageCount) return;
+    if (e.isPlanPlaying) e.pausePlan();
+    else {
+      if (this.state.stage >= this.state.stageCount - 1) e.setStage(0);
+      e.playPlan(this.state.speed, this.state.loop);
+    }
+  }
+
+  setSpeed(speed: number) {
+    this.set({ speed });
+    if (this.engine?.isPlanPlaying) this.engine.playPlan(speed, this.state.loop);
+  }
+
+  setLoop(loop: boolean) {
+    this.set({ loop });
+    if (this.engine?.isPlanPlaying) this.engine.playPlan(this.state.speed, loop);
+  }
+
+  setGhost(on: boolean) {
+    this.set({ ghost: on });
+    this.engine?.setGhost(on);
   }
 
   private fail(err: ImportError) {
@@ -277,6 +527,9 @@ export class Session {
 
   /** Quita el modelo y libera todos sus recursos. */
   clearModel() {
+    this.lastBundle = null;
+    window.clearTimeout(this.extrasTimer);
+    void deleteModel(this.id);
     this.loadToken++;
     this.abort?.abort();
     this.engine?.setModel(null);
