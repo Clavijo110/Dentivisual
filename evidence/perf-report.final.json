@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-16T05:10:18.526Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "devicePixelRatio": 1,
+    "viewport": "1440x900",
+    "cpu": "Intel(R) Core(TM) i5-7360U CPU @ 2.30GHz",
+    "logicalCores": 4,
+    "ramGB": 8,
+    "note": "Render por software (SwiftShader): cota inferior pesimista."
+  },
+  "cases": [
+    {
+      "file": "sphere-4.stl",
+      "label": "5 k tri",
+      "performance": {
+        "loadMs": 1100,
+        "pickingIndexMs": 88,
+        "frameMsMedian": 166.7,
+        "frameMsP95": 183.4,
+        "fpsMedian": 6,
+        "samples": 86,
+        "pixelRatio": 0.7,
+        "drawCalls": 1,
+        "trianglesRendered": 5120,
+        "gpuGeometries": 1,
+        "jsHeapMB": 10
+      },
+      "high": {
+        "loadMs": 6753,
+        "pickingIndexMs": 125,
+        "frameMsMedian": 2149.9,
+        "frameMsP95": 2416.6,
+        "fpsMedian": 0.5,
+        "samples": 66,
+        "pixelRatio": 1,
+        "drawCalls": 1,
+        "trianglesRendered": 1,
+        "gpuGeometries": 2,
+        "jsHeapMB": 9
+      }
+    },
+    {
+      "file": "sphere-6.stl",
+      "label": "82 k tri",
+      "performance": {
+        "loadMs": 6694,
+        "pickingIndexMs": 806,
+        "frameMsMedian": 266.5,
+        "frameMsP95": 300,
+        "fpsMedian": 3.8,
+        "samples": 347,
+        "pixelRatio": 1,
+        "drawCalls": 1,
+        "trianglesRendered": 81920,
+        "gpuGeometries": 1,
+        "jsHeapMB": 18
+      },
+      "high": {
+        "loadMs": 8275,
+        "pickingIndexMs": 1091,
+        "frameMsMedian": 2250.1,
+        "frameMsP95": 2566.7,
+        "fpsMedian": 0.4,
+        "samples": 69,
+        "pixelRatio": 1,
+        "drawCalls": 1,
+        "trianglesRendered": 1,
+        "gpuGeometries": 2,
+        "jsHeapMB": 11
+      }
+    },
+    {
+      "file": "sphere-7.stl",
+      "label": "328 k tri",
+      "performance": {
+        "loadMs": 7453,
+        "pickingIndexMs": 624,
+        "frameMsMedian": 383.2,
+        "frameMsP95": 450,
+        "fpsMedian": 2.6,
+        "samples": 379,
+        "pixelRatio": 1,
+        "drawCalls": 1,
+        "trianglesRendered": 327680,
+        "gpuGeometries": 1,
+        "jsHeapMB": 19
+      },
+      "high": {
+        "loadMs": 11178,
+        "pickingIndexMs": 5321,
+        "frameMsMedian": 2683.3,
+        "frameMsP95": 3166.7,
+        "fpsMedian": 0.4,
+        "samples": 86,
+        "pixelRatio": 1,
+        "drawCalls": 1,
+        "trianglesRendered": 1,
+        "gpuGeometries": 2,
+        "jsHeapMB": 19
+      }
+    },
+    {
+      "file": "stress-8.stl",
+      "label": "1,3 M tri",
+      "performance": {
+        "loadMs": 6429,
+        "pickingIndexMs": 2166,
+        "frameMsMedian": 583.3,
+        "frameMsP95": 616.7,
+        "fpsMedian": 1.7,
+        "samples": 22,
+        "pixelRatio": 0.7,
+        "drawCalls": 1,
+        "trianglesRendered": 1310720,
+        "gpuGeometries": 1,
+        "jsHeapMB": 49
+      }
+    }
+  ],
+  "replacement": {
+    "replacements": 13,
+    "heapBeforeMB": 11,
+    "heapAfterMB": 25,
+    "gpuGeometriesBefore": 1,
+    "gpuGeometriesAfter": 1
+  }
+}

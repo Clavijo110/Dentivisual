@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests\e2e\perf.spec.ts:19:1 › @perf informe de rendimiento (14.6m)
+
+  Slow test file: [chromium] › tests\e2e\perf.spec.ts (14.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (14.9m)

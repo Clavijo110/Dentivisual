@@ -1,0 +1,105 @@
+
+Running 57 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\a11y.spec.ts:9:3 › accesibilidad (axe-core) › estado vacío (8.7s)
+  ok  2 [chromium] › tests\e2e\a11y.spec.ts:15:3 › accesibilidad (axe-core) › con modelo y panel abierto (16.8s)
+  ok  3 [chromium] › tests\e2e\a11y.spec.ts:27:3 › accesibilidad (axe-core) › foco visible y navegación por teclado hasta el visor (7.5s)
+  ok  4 [chromium] › tests\e2e\a11y.spec.ts:48:3 › accesibilidad (axe-core) › preferencia de movimiento reducido desactiva transiciones de cámara (6.5s)
+  ok  5 [chromium] › tests\e2e\pwa.spec.ts:18:3 › PWA › @smoke el manifiesto es válido y sus iconos existen (6.1s)
+  ok  6 [chromium] › tests\e2e\pwa.spec.ts:37:3 › PWA › el service worker precachea la aplicación y funciona sin conexión (19.7s)
+  ok  7 [chromium] › tests\e2e\pwa.spec.ts:65:3 › PWA › un navegador de escritorio la considera instalable (sin errores de instalabilidad) (12.1s)
+  ok  8 [chromium] › tests\e2e\pwa.spec.ts:74:3 › PWA › aparece el botón de instalar cuando el navegador lo ofrece (6.6s)
+  ok  9 [chromium] › tests\e2e\pwa.spec.ts:90:3 › PWA › la ayuda explica cómo instalarla (2.9s)
+  ok 10 [chromium] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (10.7s)
+  ok 11 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (7.9s)
+  ok 12 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (8.3s)
+  ok 13 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (8.7s)
+  ok 14 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (9.5s)
+  ok 15 [chromium] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (9.2s)
+  ok 16 [chromium] › tests\e2e\viewer.spec.ts:32:3 › inicio e importación › OBJ conserva sus grupos como componentes (8.1s)
+  ok 17 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (4.0s)
+  ok 18 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (8.1s)
+  ok 19 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (9.2s)
+  ok 20 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (5.5s)
+  ok 21 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (7.2s)
+  ok 22 [chromium] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (9.2s)
+  ok 23 [chromium] › tests\e2e\viewer.spec.ts:56:3 › inicio e importación › un archivo inválido no destruye el modelo cargado (13.8s)
+  ok 24 [chromium] › tests\e2e\viewer.spec.ts:65:3 › inicio e importación › arrastrar y soltar abre el modelo (10.1s)
+  ok 25 [chromium] › tests\e2e\viewer.spec.ts:82:3 › inicio e importación › los metadatos del proveedor verifican orientación y unidades (10.5s)
+  ok 26 [chromium] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (20.6s)
+  ok 27 [chromium] › tests\e2e\viewer.spec.ts:140:3 › navegación 3D › perspectivas predefinidas y cubo de orientación (18.1s)
+  ok 28 [chromium] › tests\e2e\viewer.spec.ts:166:3 › navegación 3D › cámara ortográfica conserva el encuadre (11.0s)
+  ok 29 [chromium] › tests\e2e\viewer.spec.ts:178:3 › navegación 3D › teclado: flechas giran, + acerca, atajos de vistas (12.1s)
+  ok 30 [chromium] › tests\e2e\viewer.spec.ts:196:3 › navegación 3D › zoom hacia el puntero mantiene el punto bajo el cursor (12.6s)
+  x  31 [chromium] › tests\e2e\viewer.spec.ts:225:3 › navegación 3D › conservar la vista al sustituir el modelo (opcional) (18.2s)
+  ok 32 [chromium] › tests\e2e\viewer.spec.ts:244:3 › navegación 3D › límite de aproximación: no atraviesa la geometría (17.3s)
+  x  33 [chromium] › tests\e2e\viewer.spec.ts:253:3 › navegación 3D › renderizado bajo demanda: el bucle se detiene en reposo (8.8s)
+  ok 34 [chromium] › tests\e2e\viewer.spec.ts:283:3 › apariencia y componentes › modos de visualización no alteran la geometría (15.0s)
+  ok 35 [chromium] › tests\e2e\viewer.spec.ts:300:3 › apariencia y componentes › transparencia global y por componente (11.3s)
+  ok 36 [chromium] › tests\e2e\viewer.spec.ts:316:3 › apariencia y componentes › visibilidad, aislar, mostrar todo y selección por clic (15.6s)
+  ok 37 [chromium] › tests\e2e\viewer.spec.ts:338:3 › apariencia y componentes › medir distancia y colocar marcadores (13.0s)
+  ok 38 [chromium] › tests\e2e\viewer.spec.ts:353:3 › apariencia y componentes › medición con unidad verificada muestra unidades físicas (11.9s)
+  ok 39 [chromium] › tests\e2e\viewer.spec.ts:364:3 › apariencia y componentes › sección: activa un plano y recorta visualmente (12.8s)
+  ok 40 [chromium] › tests\e2e\viewer.spec.ts:381:3 › apariencia y componentes › calibración manual de orientación requiere confirmación explícita (13.2s)
+  ok 41 [chromium] › tests\e2e\viewer.spec.ts:403:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (28.0s)
+  ok 42 [chromium] › tests\e2e\viewer.spec.ts:422:3 › gráficos y rendimiento › ajuste manual sobrescribe el perfil sin tocar la geometría (17.1s)
+  ok 43 [chromium] › tests\e2e\viewer.spec.ts:432:3 › gráficos y rendimiento › estabilidad al cargar y sustituir modelos repetidamente (sin fugas de GPU) (27.2s)
+  ok 44 [chromium] › tests\e2e\viewer.spec.ts:452:3 › gráficos y rendimiento › recuperación tras pérdida del contexto gráfico (17.2s)
+  ok 45 [chromium] › tests\e2e\viewer.spec.ts:467:3 › gráficos y rendimiento › captura de imagen genera un PNG (9.6s)
+  ok 46 [chromium] › tests\e2e\viewer.spec.ts:482:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (10.2s)
+  ok 47 [chromium] › tests\e2e\viewer.spec.ts:492:3 › modos de interfaz › modo presentación usa iluminación de estudio y gira con espacio (11.7s)
+  ok 48 [chromium] › tests\e2e\viewer.spec.ts:504:3 › modos de interfaz › pantalla completa (10.5s)
+  ok 49 [chromium] › tests\e2e\viewer.spec.ts:512:3 › modos de interfaz › comparación: dos paneles con cámaras sincronizadas (23.0s)
+  ok 50 [chromium] › tests\e2e\viewer.spec.ts:540:3 › modos de interfaz › atajos: ayuda y panel (10.2s)
+  ok 51 [chromium] › tests\e2e\viewer.spec.ts:552:3 › responsive y táctil › @mobile diseño móvil: panel inferior y visor protagonista (11.5s)
+  ok 52 [chromium] › tests\e2e\viewer.spec.ts:569:3 › responsive y táctil › @mobile gestos táctiles: un dedo gira, dos dedos acercan (9.1s)
+  ok 53 [chromium] › tests\e2e\viewer.spec.ts:608:3 › responsive y táctil › responsive de escritorio a móvil: sin desbordes (14.5s)
+  ok 54 [mobile] › tests\e2e\viewer.spec.ts:552:3 › responsive y táctil › @mobile diseño móvil: panel inferior y visor protagonista (16.4s)
+  ok 55 [mobile] › tests\e2e\viewer.spec.ts:569:3 › responsive y táctil › @mobile gestos táctiles: un dedo gira, dos dedos acercan (8.2s)
+  ok 56 [tablet] › tests\e2e\viewer.spec.ts:552:3 › responsive y táctil › @mobile diseño móvil: panel inferior y visor protagonista (15.7s)
+  ok 57 [tablet] › tests\e2e\viewer.spec.ts:569:3 › responsive y táctil › @mobile gestos táctiles: un dedo gira, dos dedos acercan (9.3s)
+
+
+  1) [chromium] › tests\e2e\viewer.spec.ts:225:3 › navegación 3D › conservar la vista al sustituir el modelo (opcional) 
+
+    Error: expect(received).not.toEqual(expected) // deep equality
+
+    Expected: not [-0.16248271043860166, 0.2452554861999299, 0.04173478346071162, 0.9548336625542949]
+
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      230 |     await openFile(page, 'sphere-4.stl');
+      231 |     await waitReady(page);
+    > 232 |     await expect.poll(async () => (await rigState(page)).quaternion).not.toEqual(before);
+          |                                                                          ^
+      233 |     await page.keyboard.press('3');
+      234 |     await settle(page, 900);
+      235 |     const left = (await rigState(page)).quaternion;
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\viewer.spec.ts:232:74
+
+    Error Context: test-results\viewer-navegación-3D-conse-ee631-stituir-el-modelo-opcional--chromium\error-context.md
+
+  2) [chromium] › tests\e2e\viewer.spec.ts:253:3 › navegación 3D › renderizado bajo demanda: el bucle se detiene en reposo 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 4
+
+      268 |     await settle(page, 1500);
+      269 |     const b = await page.evaluate(() => (window as any).__dentivisual.stats());
+    > 270 |     expect(b.frameCount).toBe(a);
+          |                          ^
+      271 |     expect(b.loopActive).toBe(false);
+      272 |   });
+      273 | });
+        at C:\Users\Alejandro\Desktop\Dentivisual\tests\e2e\viewer.spec.ts:270:26
+
+    Error Context: test-results\viewer-navegación-3D-rende-2baaa--bucle-se-detiene-en-reposo-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\e2e\viewer.spec.ts:225:3 › navegación 3D › conservar la vista al sustituir el modelo (opcional) 
+    [chromium] › tests\e2e\viewer.spec.ts:253:3 › navegación 3D › renderizado bajo demanda: el bucle se detiene en reposo 
+  55 passed (11.7m)

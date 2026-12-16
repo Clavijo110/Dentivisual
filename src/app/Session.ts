@@ -1,0 +1,598 @@
+import { createStore, type StoreApi } from 'zustand/vanilla';
+import { ViewerEngine, type PickResult } from '../engine/ViewerEngine';
+import { disposeObject } from '../engine/dispose';
+import type {
+  Axis,
+  CameraMode,
+  ClipState,
+  ComponentNode,
+  ComponentState,
+  DisplayMode,
+  LengthUnit,
+  Marker,
+  Measurement,
+  ModelInfo,
+  OrientationProfile,
+  ToolId,
+  UnitsInfo,
+  ViewState,
+} from '../core/types';
+import { DEFAULT_CLIP } from '../core/types';
+import type { ViewId } from '../core/views.types';
+import { VIEW_BY_ID } from '../core/views';
+import { axesCompatible } from '../core/orientation';
+import { isValidViewState } from '../engine/CameraRig';
+import { bundleFromFiles, importModel, type ImportBundle, type ImportProgress } from '../import/importModel';
+import { ImportError, toImportError } from '../import/errors';
+import { prefersReducedMotion, usePrefs, type Prefs } from '../state/prefs';
+import type { SlotId } from '../state/ui';
+import { useUI } from '../state/ui';
+
+export interface SessionError {
+  title: string;
+  message: string;
+  hint?: string;
+  code: string;
+}
+
+export interface Bookmark {
+  id: string;
+  label: string;
+  state: ViewState;
+}
+
+export interface SessionState {
+  id: SlotId;
+  status: 'empty' | 'loading' | 'ready';
+  progress: ImportProgress | null;
+  loadingName: string | null;
+  error: SessionError | null;
+  info: ModelInfo | null;
+  orientation: OrientationProfile | null;
+  units: UnitsInfo | null;
+  components: Record<string, ComponentState>;
+  selectedId: string | null;
+  focusMode: boolean;
+  displayMode: DisplayMode;
+  globalOpacity: number;
+  cameraMode: CameraMode;
+  viewId: ViewId;
+  tool: ToolId;
+  clip: ClipState;
+  markers: Marker[];
+  measurements: Measurement[];
+  pending: [number, number, number] | null;
+  bookmarks: Bookmark[];
+  fps: number | null;
+  profile: string;
+  contextLost: boolean;
+  pickingReady: boolean;
+  engineReady: boolean;
+}
+
+const initial = (id: SlotId): SessionState => ({
+  id,
+  status: 'empty',
+  progress: null,
+  loadingName: null,
+  error: null,
+  info: null,
+  orientation: null,
+  units: null,
+  components: {},
+  selectedId: null,
+  focusMode: false,
+  displayMode: 'original',
+  globalOpacity: 1,
+  cameraMode: 'perspective',
+  viewId: 'three-quarter',
+  tool: 'navigate',
+  clip: structuredClone(DEFAULT_CLIP),
+  markers: [],
+  measurements: [],
+  pending: null,
+  bookmarks: [],
+  fps: null,
+  profile: 'balanced',
+  contextLost: false,
+  pickingReady: false,
+  engineReady: false,
+});
+
+let uid = 1;
+
+/**
+ * Sesión de visualización: un motor + su estado de aplicación. La UI solo habla con la sesión;
+ * la sesión traduce acciones a llamadas del motor y refleja el estado en un store reactivo.
+ */
+export class Session {
+  readonly store: StoreApi<SessionState>;
+  engine: ViewerEngine | null = null;
+  private abort: AbortController | null = null;
+  private subs: Array<() => void> = [];
+  private lastPrefs: Prefs | null = null;
+  private loadToken = 0;
+
+  constructor(readonly id: SlotId) {
+    this.store = createStore<SessionState>(() => initial(id));
+  }
+
+  get state(): SessionState {
+    return this.store.getState();
+  }
+  private set(p: Partial<SessionState>) {
+    this.store.setState(p);
+  }
+
+  // ───────────── ciclo de vida ─────────────
+
+  attach(container: HTMLElement) {
+    if (this.engine) return;
+    const prefs = usePrefs.getState();
+    const engine = new ViewerEngine(container, { reducedMotion: prefersReducedMotion(prefs.motion) });
+    this.engine = engine;
+    this.applyPrefs(prefs);
+    this.subs.push(
+      usePrefs.subscribe((p) => this.applyPrefs(p)),
+      engine.events.on('click', ({ hit }) => this.onClick(hit)),
+      engine.events.on('stats', ({ fps }) => this.set({ fps: Math.round(fps) })),
+      engine.events.on('quality', ({ profile }) => this.set({ profile })),
+      engine.events.on('contextLost', () => this.set({ contextLost: true })),
+      engine.events.on('contextRestored', () => this.set({ contextLost: false })),
+      engine.events.on('bvh', ({ ready }) => this.set({ pickingReady: ready })),
+    );
+    engine.rig.onUserInput = () => {
+      if (this.state.viewId !== 'custom') this.set({ viewId: 'custom' });
+    };
+    this.set({ engineReady: true, profile: engine.activeProfile });
+  }
+
+  detach() {
+    this.loadToken++;
+    this.lastPrefs = null;
+    this.abort?.abort();
+    for (const u of this.subs) u();
+    this.subs = [];
+    this.engine?.dispose();
+    this.engine = null;
+    this.set({ ...initial(this.id) });
+  }
+
+  private applyPrefs(p: Prefs) {
+    const e = this.engine;
+    if (!e) return;
+    const last = this.lastPrefs;
+    this.lastPrefs = p;
+    const changed = <K extends keyof Prefs>(k: K) => !last || last[k] !== p[k];
+    if (changed('background')) e.setBackground(p.background);
+    if (changed('lighting')) e.setLightingMode(p.lighting);
+    if (changed('ground') || changed('grid')) e.setGround(p.ground, p.grid);
+    if (changed('tone')) e.setToneMapping(p.tone);
+    if (changed('shading')) e.setShading(p.shading);
+    e.setRigSettings({
+      rotationMode: p.rotationMode,
+      rotateSensitivity: p.rotateSensitivity,
+      panSensitivity: p.panSensitivity,
+      zoomSensitivity: p.zoomSensitivity,
+      inertia: p.inertia,
+      minDistanceFactor: p.approachLimit,
+      reducedMotion: prefersReducedMotion(p.motion),
+    });
+    if (changed('quality')) {
+      e.setQualityProfile(p.quality);
+      if (Object.keys(p.qualityOverrides).length) e.setQualityOverrides(p.qualityOverrides);
+    } else if (changed('qualityOverrides')) {
+      // Reaplica el perfil base y luego los ajustes manuales vigentes.
+      e.setQualityProfile(p.quality);
+      e.setQualityOverrides(p.qualityOverrides);
+    }
+  }
+
+  /** Escena de presentación: iluminación de estudio y suelo con sombra; al salir vuelve a las preferencias. */
+  setPresentationScene(on: boolean) {
+    const e = this.engine;
+    if (!e) return;
+    const p = usePrefs.getState();
+    e.setLightingMode(on ? 'studio' : p.lighting);
+    e.setGround(on ? true : p.ground, on ? false : p.grid);
+    if (!on) e.setPresentationSpin(false);
+  }
+
+  setSpin(on: boolean) {
+    this.engine?.setPresentationSpin(on);
+  }
+
+  // ───────────── carga de modelos ─────────────
+
+  async loadFiles(files: File[]) {
+    try {
+      const bundle = await bundleFromFiles(files);
+      await this.load(bundle);
+    } catch (e) {
+      this.fail(toImportError(e));
+    }
+  }
+
+  async load(bundle: ImportBundle) {
+    const engine = this.engine;
+    if (!engine) return;
+    this.abort?.abort();
+    const ctrl = new AbortController();
+    this.abort = ctrl;
+    const token = ++this.loadToken;
+    this.set({ status: 'loading', progress: { stage: 'reading', fraction: 0 }, loadingName: bundle.primary.name, error: null });
+    try {
+      const imported = await importModel(bundle, {
+        signal: ctrl.signal,
+        onProgress: (progress) => token === this.loadToken && this.set({ progress }),
+      });
+      if (token !== this.loadToken || this.engine !== engine) {
+        // Llegó tarde: se descarta liberando recursos.
+        disposeObject(imported.root);
+        return;
+      }
+      const keep = usePrefs.getState().keepView && this.state.info ? engine.rig.getNormalized() : null;
+      this.resetModelState();
+      engine.setModel(imported);
+      if (keep) engine.rig.setNormalized(keep);
+      this.set({
+        status: 'ready',
+        progress: null,
+        loadingName: null,
+        info: imported.info,
+        orientation: imported.info.orientation,
+        units: imported.info.units,
+        pickingReady: false,
+        viewId: keep ? 'custom' : 'three-quarter',
+      });
+      this.syncComponents();
+    } catch (e) {
+      if (token !== this.loadToken) return;
+      const err = toImportError(e);
+      if (err.code === 'CANCELLED') {
+        this.set({ status: this.state.info ? 'ready' : 'empty', progress: null, loadingName: null });
+      } else this.fail(err);
+    }
+  }
+
+  private fail(err: ImportError) {
+    this.set({
+      status: this.state.info ? 'ready' : 'empty',
+      progress: null,
+      loadingName: null,
+      error: { title: err.title, message: err.message, hint: err.hint, code: err.code },
+    });
+    useUI.getState().toast('error', `${err.title}: ${err.message}`);
+  }
+
+  cancelLoad() {
+    this.loadToken++;
+    this.abort?.abort();
+    this.set({ status: this.state.info ? 'ready' : 'empty', progress: null, loadingName: null });
+  }
+
+  dismissError() {
+    this.set({ error: null });
+  }
+
+  /** Quita el modelo y libera todos sus recursos. */
+  clearModel() {
+    this.loadToken++;
+    this.abort?.abort();
+    this.engine?.setModel(null);
+    this.set({ ...initial(this.id), engineReady: this.state.engineReady, profile: this.state.profile });
+  }
+
+  private resetModelState() {
+    const keep = { id: this.id, engineReady: this.state.engineReady, profile: this.state.profile, cameraMode: this.state.cameraMode };
+    this.set({ ...initial(this.id), ...keep });
+    this.engine?.setCameraMode(keep.cameraMode);
+    this.engine?.setDisplayMode('original');
+    this.engine?.setGlobalOpacity(1);
+    this.engine?.setClip(DEFAULT_CLIP);
+    this.engine?.setSelection(null, false);
+  }
+
+  // ───────────── componentes ─────────────
+
+  private syncComponents() {
+    const m = this.engine?.model;
+    if (!m) return;
+    const rec: Record<string, ComponentState> = {};
+    for (const [id, s] of m.states) rec[id] = { ...s };
+    this.set({ components: rec });
+    this.engine?.componentsChanged();
+  }
+
+  findNode(id: string): ComponentNode | null {
+    const walk = (nodes: ComponentNode[]): ComponentNode | null => {
+      for (const n of nodes) {
+        if (n.id === id) return n;
+        const r = walk(n.children);
+        if (r) return r;
+      }
+      return null;
+    };
+    return walk(this.state.info?.tree ?? []);
+  }
+
+  setVisible(id: string, visible: boolean) {
+    const m = this.engine?.model;
+    if (!m) return;
+    for (const cid of [id, ...m.descendantsOf(id)]) m.setVisible(cid, visible);
+    // Si se hace visible un hijo, el ancestro debe serlo.
+    if (visible) {
+      let p = m.parent(id);
+      while (p) {
+        m.setVisible(p, true);
+        p = m.parent(p);
+      }
+    }
+    this.syncComponents();
+    this.refreshSelectionBox();
+  }
+
+  isolate(id: string) {
+    this.engine?.model?.isolate(id);
+    this.syncComponents();
+    this.refreshSelectionBox();
+  }
+
+  showAll() {
+    this.engine?.model?.showAll();
+    this.syncComponents();
+    this.refreshSelectionBox();
+  }
+
+  setComponentOpacity(id: string, v: number) {
+    const m = this.engine?.model;
+    if (!m) return;
+    // La opacidad de un grupo se multiplica con la de sus hijos al renderizar.
+    m.setOpacity(id, v);
+    this.syncComponents();
+  }
+
+  setComponentColor(id: string, color: string | null) {
+    const m = this.engine?.model;
+    if (!m) return;
+    m.setColor(id, color);
+    this.syncComponents();
+  }
+
+  resetComponent(id: string) {
+    this.engine?.model?.resetComponent(id);
+    this.syncComponents();
+  }
+
+  resetAppearance() {
+    this.engine?.model?.resetAll();
+    this.engine?.setDisplayMode('original');
+    this.engine?.setGlobalOpacity(1);
+    this.set({ displayMode: 'original', globalOpacity: 1 });
+    this.syncComponents();
+  }
+
+  select(id: string | null) {
+    this.set({ selectedId: id });
+    this.engine?.setSelection(id, this.state.focusMode);
+  }
+
+  setFocusMode(on: boolean) {
+    this.set({ focusMode: on });
+    this.engine?.setSelection(this.state.selectedId, on);
+  }
+
+  frameSelection() {
+    this.engine?.focusComponent(this.state.selectedId);
+    this.set({ viewId: 'custom' });
+  }
+
+  private refreshSelectionBox() {
+    this.engine?.setSelection(this.state.selectedId, this.state.focusMode);
+  }
+
+  // ───────────── cámara y vistas ─────────────
+
+  setCameraMode(mode: CameraMode) {
+    this.engine?.setCameraMode(mode);
+    this.set({ cameraMode: mode });
+  }
+
+  goToView(id: ViewId) {
+    const e = this.engine;
+    if (!e || !e.model) return;
+    if (id === 'custom') return;
+    const preset = VIEW_BY_ID[id];
+    if (!preset) return;
+    e.goToPreset(preset);
+    this.set({ viewId: id });
+  }
+
+  resetView() {
+    this.engine?.resetView();
+    this.set({ viewId: 'three-quarter' });
+  }
+
+  frameAll() {
+    this.engine?.frameAll();
+    this.set({ viewId: 'custom' });
+  }
+
+  saveBookmark(): Bookmark | null {
+    const e = this.engine;
+    if (!e?.model) return null;
+    const n = this.state.bookmarks.length + 1;
+    const b: Bookmark = { id: `b${uid++}`, label: `Vista ${n}`, state: e.getViewState() };
+    this.set({ bookmarks: [...this.state.bookmarks, b] });
+    return b;
+  }
+
+  applyBookmark(id: string) {
+    const b = this.state.bookmarks.find((x) => x.id === id);
+    if (!b || !this.engine) return;
+    this.engine.rig.setState(b.state, true);
+    this.set({ cameraMode: b.state.mode, viewId: 'custom' });
+  }
+
+  removeBookmark(id: string) {
+    this.set({ bookmarks: this.state.bookmarks.filter((b) => b.id !== id) });
+  }
+
+  renameBookmark(id: string, label: string) {
+    this.set({ bookmarks: this.state.bookmarks.map((b) => (b.id === id ? { ...b, label: label.slice(0, 40) } : b)) });
+  }
+
+  /** Estado de visualización serializable (cámara, modos, componentes, sección). Sin datos del paciente. */
+  exportViewState(): string {
+    const s = this.state;
+    return JSON.stringify(
+      {
+        schema: 'dentivisual-view/1',
+        camera: this.engine?.getViewState(),
+        displayMode: s.displayMode,
+        globalOpacity: s.globalOpacity,
+        clip: s.clip,
+        components: s.components,
+      },
+      null,
+      2,
+    );
+  }
+
+  importViewState(text: string): boolean {
+    try {
+      const o = JSON.parse(text) as { schema?: string; camera?: unknown; displayMode?: DisplayMode; globalOpacity?: number; clip?: ClipState };
+      if (o.schema !== 'dentivisual-view/1' || !isValidViewState(o.camera)) return false;
+      this.engine?.rig.setState(o.camera as ViewState, true);
+      this.set({ cameraMode: (o.camera as ViewState).mode, viewId: 'custom' });
+      if (o.displayMode && ['original', 'solid', 'neutral', 'wireframe', 'normals'].includes(o.displayMode)) this.setDisplayMode(o.displayMode);
+      if (typeof o.globalOpacity === 'number') this.setGlobalOpacity(o.globalOpacity);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // ───────────── visualización ─────────────
+
+  setDisplayMode(mode: DisplayMode) {
+    this.engine?.setDisplayMode(mode);
+    this.set({ displayMode: mode });
+  }
+
+  setGlobalOpacity(v: number) {
+    const c = Math.min(1, Math.max(0.02, v));
+    this.engine?.setGlobalOpacity(c);
+    this.set({ globalOpacity: c });
+  }
+
+  // ───────────── herramientas ─────────────
+
+  setTool(tool: ToolId) {
+    const s = this.state;
+    if (s.tool === tool) tool = 'navigate';
+    if (s.pending) {
+      this.engine?.setPendingPoint(null);
+      this.set({ pending: null });
+    }
+    this.set({ tool });
+    if (tool === 'section' && !s.clip.enabled) this.setClip({ enabled: true });
+  }
+
+  private onClick(hit: PickResult | null) {
+    const { tool } = this.state;
+    if (tool === 'measure') {
+      if (!hit) return;
+      const pending = this.state.pending;
+      if (!pending) {
+        this.set({ pending: hit.local });
+        this.engine?.setPendingPoint(hit.local);
+      } else {
+        const m: Measurement = { id: `m${uid++}`, a: pending, b: hit.local };
+        const list = [...this.state.measurements, m];
+        this.set({ measurements: list, pending: null });
+        this.engine?.setPendingPoint(null);
+        this.engine?.setMeasurements(list);
+      }
+    } else if (tool === 'marker') {
+      if (!hit) return;
+      const list = [...this.state.markers, { id: `k${uid++}`, local: hit.local, label: `Marcador ${this.state.markers.length + 1}` }];
+      this.set({ markers: list });
+      this.engine?.setMarkers(list);
+    } else {
+      this.select(hit?.componentId ?? null);
+    }
+  }
+
+  removeMarker(id: string) {
+    const list = this.state.markers.filter((m) => m.id !== id);
+    this.set({ markers: list });
+    this.engine?.setMarkers(list);
+  }
+  renameMarker(id: string, label: string) {
+    const list = this.state.markers.map((m) => (m.id === id ? { ...m, label: label.slice(0, 60) } : m));
+    this.set({ markers: list });
+    this.engine?.setMarkers(list);
+  }
+  removeMeasurement(id: string) {
+    const list = this.state.measurements.filter((m) => m.id !== id);
+    this.set({ measurements: list });
+    this.engine?.setMeasurements(list);
+  }
+  clearAnnotations() {
+    this.set({ markers: [], measurements: [], pending: null });
+    this.engine?.setMarkers([]);
+    this.engine?.setMeasurements([]);
+    this.engine?.setPendingPoint(null);
+  }
+
+  setClip(patch: Partial<ClipState> | ((c: ClipState) => ClipState)) {
+    const next = typeof patch === 'function' ? patch(this.state.clip) : { ...this.state.clip, ...patch };
+    this.set({ clip: next });
+    this.engine?.setClip(next);
+  }
+
+  // ───────────── calibración ─────────────
+
+  setOrientation(up: Axis, front: Axis) {
+    const m = this.engine?.model;
+    if (!m || !axesCompatible(up, front)) return false;
+    m.info.orientation = { up, front, verified: false, source: 'manual' };
+    this.set({ orientation: m.info.orientation });
+    this.engine?.recalibrate();
+    this.set({ viewId: 'three-quarter' });
+    return true;
+  }
+
+  verifyOrientation(verified: boolean) {
+    const m = this.engine?.model;
+    if (!m) return;
+    m.info.orientation = { ...m.info.orientation, verified, source: verified ? 'manual' : m.info.orientation.source };
+    this.set({ orientation: m.info.orientation });
+  }
+
+  setUnits(unit: LengthUnit, verified: boolean) {
+    const m = this.engine?.model;
+    if (!m) return;
+    m.info.units = { unit, verified: verified && unit !== 'unknown', source: 'manual' };
+    this.set({ units: m.info.units });
+  }
+
+  // ───────────── salida ─────────────
+
+  async capture(): Promise<boolean> {
+    const blob = await this.engine?.capture();
+    if (!blob) return false;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `dentivisual-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    return true;
+  }
+}
+
+export const sessions: Record<SlotId, Session> = { A: new Session('A'), B: new Session('B') };

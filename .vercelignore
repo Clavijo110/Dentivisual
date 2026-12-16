@@ -1,0 +1,7 @@
+node_modules
+dist
+evidence
+test-results
+playwright-report
+tests
+.claude

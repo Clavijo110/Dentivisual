@@ -1,0 +1,502 @@
+
+Running 45 tests using 1 worker
+
+  ok  1 [edge] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (12.7s)
+  ok  2 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (6.0s)
+  ok  3 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (15.2s)
+  ok  4 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (11.0s)
+  ok  5 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (11.4s)
+  ok  6 [edge] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (11.6s)
+  ok  7 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (4.9s)
+  ok  8 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (13.9s)
+  ok  9 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (12.1s)
+  ok 10 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (9.8s)
+  ok 11 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (5.1s)
+  ok 12 [edge] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (12.1s)
+  ok 13 [edge] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (34.3s)
+  ok 14 [edge] › tests\e2e\viewer.spec.ts:373:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (34.7s)
+  ok 15 [edge] › tests\e2e\viewer.spec.ts:452:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (11.9s)
+  x  16 [firefox] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (6ms)
+  x  17 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (7ms)
+  x  18 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (6ms)
+  x  19 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (4ms)
+  x  20 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (2ms)
+  x  21 [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (3ms)
+  x  22 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (2ms)
+  x  23 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (5ms)
+  x  24 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (3ms)
+  x  25 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (3ms)
+  x  26 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (4ms)
+  x  27 [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (3ms)
+  x  28 [firefox] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (4ms)
+  x  29 [firefox] › tests\e2e\viewer.spec.ts:373:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (3ms)
+  x  30 [firefox] › tests\e2e\viewer.spec.ts:452:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (3ms)
+  x  31 [webkit] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores (6ms)
+  x  32 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb (5ms)
+  x  33 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl (6ms)
+  x  34 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl (6ms)
+  x  35 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj (12ms)
+  x  36 [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply (3ms)
+  x  37 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro (2ms)
+  x  38 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro (4ms)
+  x  39 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro (2ms)
+  x  40 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro (4ms)
+  x  41 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro (6ms)
+  x  42 [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro (8ms)
+  x  43 [webkit] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer (9ms)
+  x  44 [webkit] › tests\e2e\viewer.spec.ts:373:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos (13ms)
+  x  45 [webkit] › tests\e2e\viewer.spec.ts:452:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc (12ms)
+
+
+  1) [firefox] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-b2e14--estado-vacío-y-sin-errores-firefox\error-context.md
+
+  2) [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb ────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-demo-glb-firefox\error-context.md
+
+  3) [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-sphere-4-stl-firefox\error-context.md
+
+  4) [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-sphere-ascii-stl-firefox\error-context.md
+
+  5) [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj ───
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-parts-obj-firefox\error-context.md
+
+  6) [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply ──
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-sphere-ply-firefox\error-context.md
+
+  7) [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-baf4f-notes-txt-con-mensaje-claro-firefox\error-context.md
+
+  8) [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-70273-empty-stl-con-mensaje-claro-firefox\error-context.md
+
+  9) [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-48c0a-cated-stl-con-mensaje-claro-firefox\error-context.md
+
+  10) [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-8dd50-a-nan-stl-con-mensaje-claro-firefox\error-context.md
+
+  11) [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-78d25-rnal-gltf-con-mensaje-claro-firefox\error-context.md
+
+  12) [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-b692f--fake-glb-con-mensaje-claro-firefox\error-context.md
+
+  13) [firefox] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-navegación-3D-smoke-94c83-esplazamiento-y-restablecer-firefox\error-context.md
+
+  14) [firefox] › tests\e2e\viewer.spec.ts:373:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-gráficos-y-rendimie-0988c-ambian-resolución-y-efectos-firefox\error-context.md
+
+  15) [firefox] › tests\e2e\viewer.spec.ts:452:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\firefox-1586\firefox\firefox.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-modos-de-interfaz-s-0a41b--interfaz-y-se-sale-con-Esc-firefox\error-context.md
+
+  16) [webkit] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-b2e14--estado-vacío-y-sin-errores-webkit\error-context.md
+
+  17) [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb ────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-demo-glb-webkit\error-context.md
+
+  18) [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-sphere-4-stl-webkit\error-context.md
+
+  19) [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-sphere-ascii-stl-webkit\error-context.md
+
+  20) [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj ───
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-parts-obj-webkit\error-context.md
+
+  21) [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply ──
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importación-smoke-importa-sphere-ply-webkit\error-context.md
+
+  22) [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-baf4f-notes-txt-con-mensaje-claro-webkit\error-context.md
+
+  23) [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-70273-empty-stl-con-mensaje-claro-webkit\error-context.md
+
+  24) [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-48c0a-cated-stl-con-mensaje-claro-webkit\error-context.md
+
+  25) [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-8dd50-a-nan-stl-con-mensaje-claro-webkit\error-context.md
+
+  26) [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-78d25-rnal-gltf-con-mensaje-claro-webkit\error-context.md
+
+  27) [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-inicio-e-importació-b692f--fake-glb-con-mensaje-claro-webkit\error-context.md
+
+  28) [webkit] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-navegación-3D-smoke-94c83-esplazamiento-y-restablecer-webkit\error-context.md
+
+  29) [webkit] › tests\e2e\viewer.spec.ts:373:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-gráficos-y-rendimie-0988c-ambian-resolución-y-efectos-webkit\error-context.md
+
+  30) [webkit] › tests\e2e\viewer.spec.ts:452:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Alejandro\AppData\Local\ms-playwright\webkit-2405\Playwright.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\viewer-modos-de-interfaz-s-0a41b--interfaz-y-se-sale-con-Esc-webkit\error-context.md
+
+  30 failed
+    [firefox] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores 
+    [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb ─────
+    [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl ─
+    [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl 
+    [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj ────
+    [firefox] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply ───
+    [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro 
+    [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro 
+    [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro 
+    [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro 
+    [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro 
+    [firefox] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro 
+    [firefox] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer 
+    [firefox] › tests\e2e\viewer.spec.ts:373:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos 
+    [firefox] › tests\e2e\viewer.spec.ts:452:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc 
+    [webkit] › tests\e2e\viewer.spec.ts:6:3 › inicio e importación › @smoke la aplicación inicia con estado vacío y sin errores 
+    [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa demo.glb ──────
+    [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-4.stl ──
+    [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere-ascii.stl 
+    [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa parts.obj ─────
+    [webkit] › tests\e2e\viewer.spec.ts:21:5 › inicio e importación › @smoke importa sphere.ply ────
+    [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza notes.txt con mensaje claro 
+    [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza empty.stl con mensaje claro 
+    [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza truncated.stl con mensaje claro 
+    [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza nan.stl con mensaje claro 
+    [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza external.gltf con mensaje claro 
+    [webkit] › tests\e2e\viewer.spec.ts:48:5 › inicio e importación › @smoke rechaza fake.glb con mensaje claro 
+    [webkit] › tests\e2e\viewer.spec.ts:107:3 › navegación 3D › @smoke rotación, zoom, desplazamiento y restablecer 
+    [webkit] › tests\e2e\viewer.spec.ts:373:3 › gráficos y rendimiento › @smoke perfiles de calidad cambian resolución y efectos 
+    [webkit] › tests\e2e\viewer.spec.ts:452:3 › modos de interfaz › @smoke modo inmersivo oculta la interfaz y se sale con Esc 
+  15 passed (4.4m)
